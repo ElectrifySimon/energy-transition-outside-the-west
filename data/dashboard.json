@@ -18,7 +18,8 @@
     "build": {
       "strong_gw": 10,
       "present_gw": 2,
-      "unit": "GW or GWh a year"
+      "unit": "GW or GWh a year",
+      "rule": "Strong: 10 GW or GWh in at least two of the three products. Present: 2 GW or GWh in at least one."
     },
     "dig": {
       "strong": 3,
@@ -38,7 +39,8 @@
       "install": "Strong",
       "build": "Strong",
       "dig": "Strong",
-      "profile": "Full chain, deep"
+      "profile": "Full chain, deep",
+      "best_rank_what": "copper refining"
     },
     {
       "name": "India",
@@ -51,7 +53,8 @@
       "install": "Present",
       "build": "Strong",
       "dig": "Present",
-      "profile": "Full chain, thin"
+      "profile": "Full chain, thin",
+      "best_rank_what": "copper refining"
     },
     {
       "name": "Brazil",
@@ -64,7 +67,8 @@
       "install": "Strong",
       "build": "Present",
       "dig": "Present",
-      "profile": "Full chain, thin"
+      "profile": "Full chain, thin",
+      "best_rank_what": "lithium mining"
     },
     {
       "name": "Türkiye",
@@ -77,7 +81,8 @@
       "install": "Present",
       "build": "Present",
       "dig": "Absent",
-      "profile": "One missing link"
+      "profile": "One missing link",
+      "best_rank_what": "cobalt mining"
     },
     {
       "name": "Chile",
@@ -90,7 +95,8 @@
       "install": "Strong",
       "build": "Absent",
       "dig": "Strong",
-      "profile": "One missing link"
+      "profile": "One missing link",
+      "best_rank_what": "copper mining"
     },
     {
       "name": "Indonesia",
@@ -104,7 +110,8 @@
       "build": "Present",
       "dig": "Strong",
       "profile": "One missing link",
-      "gen_note": "below 1 per cent"
+      "gen_note": "below 1 per cent",
+      "best_rank_what": "nickel mining"
     },
     {
       "name": "South Africa",
@@ -117,7 +124,8 @@
       "install": "Present",
       "build": "Absent",
       "dig": "Absent",
-      "profile": "Install only"
+      "profile": "Install only",
+      "best_rank_what": "cobalt refining"
     },
     {
       "name": "Kenya",
@@ -373,7 +381,7 @@
         "China"
       ],
       "missing": "None",
-      "route": "Keep supply chains open and invest in partners' missing links. Other countries' plans need to assume Chinese cost levels.",
+      "route": "Keep supply chains open and invest in partners' missing links, as its firms already do. Other countries' plans need to assume Chinese cost levels.",
       "partners": "All"
     },
     {
@@ -415,7 +423,7 @@
       ],
       "missing": "All three",
       "route": "Saudi Arabia: scale deployment and domestic manufacturing with its own capital. Nigeria: start with access, through distributed solar and mini-grids.",
-      "partners": ""
+      "partners": null
     }
   ],
   "source": {
@@ -425,5 +433,10 @@
     "date": "December 2026",
     "authors": "Jean-Michel Glachant and Swetha Ravi Kumar, with Ramakrishnan Atreya",
     "url": "https://fsrglobal.org/install-build-dig-the-energy-transition-outside-the-west/"
-  }
+  },
+  "counts": {
+    "renewables_outgrew_fossil": 9,
+    "active_on_one_link": 8
+  },
+  "data_years": "2013 to 2025; headline year 2024"
 }
