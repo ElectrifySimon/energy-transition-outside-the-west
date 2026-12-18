@@ -31,6 +31,9 @@
   --chip-strong:rgba(74,59,156,.16);
   --chip-strong-ink:#2c2457;
   --chip-present:rgba(74,59,156,.07);
+  --l-install:#9A5A00; --l-build:#0F6F6E; --l-dig:#9C3558;
+  --l-install-soft:rgba(154,90,0,.12); --l-build-soft:rgba(15,111,110,.12); --l-dig-soft:rgba(156,53,88,.12);
+  --lc-ink:#ffffff;
   --e1:0 1px 2px rgba(20,18,40,.05);
   --e2:0 1px 2px rgba(20,18,40,.05),0 10px 26px rgba(20,18,40,.06);
   --radius:14px; --r-sm:10px;
@@ -46,6 +49,9 @@
   --chip-strong:rgba(163,148,255,.26);
   --chip-strong-ink:#e9e5ff;
   --chip-present:rgba(163,148,255,.12);
+  --l-install:#F0B253; --l-build:#5FD6D2; --l-dig:#F08CAE;
+  --l-install-soft:rgba(240,178,83,.18); --l-build-soft:rgba(95,214,210,.18); --l-dig-soft:rgba(240,140,174,.18);
+  --lc-ink:#14131f;
   --e1:inset 0 1px 0 rgba(255,255,255,.05);
   --e2:inset 0 1px 0 rgba(255,255,255,.05),0 14px 34px rgba(0,0,0,.45);
 }
@@ -152,6 +158,62 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .foot{color:var(--muted);font-size:12px;line-height:1.5;border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
 .foot a{color:var(--muted)}
 
+
+/* highlights strip */
+.highlights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.hl{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px 12px;box-shadow:var(--e1);cursor:pointer;display:flex;flex-direction:column;gap:6px;
+  font:inherit;color:inherit;transition:border-color 130ms ease,transform 130ms ease}
+.hl:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hl .hn{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:24px;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hl .ht{font-size:12.5px;line-height:1.3;color:var(--ink)}
+.hl .hx{font-size:11.5px;color:var(--muted)}
+.hl .go{margin-top:auto;font-size:11.5px;color:var(--accent);display:inline-flex;gap:4px;align-items:center}
+.hl[data-link=install] .hn{color:var(--l-install)} .hl[data-link=build] .hn{color:var(--l-build)} .hl[data-link=dig] .hn{color:var(--l-dig)}
+
+/* link colour chips */
+.l-install{--lc:var(--l-install);--lc-soft:var(--l-install-soft)}
+.l-build{--lc:var(--l-build);--lc-soft:var(--l-build-soft)}
+.l-dig{--lc:var(--l-dig);--lc-soft:var(--l-dig-soft)}
+.chip.strong{background:var(--lc,var(--accent-fill));color:var(--lc-ink,#fff);font-weight:600}
+.chip.present{background:var(--lc-soft,var(--accent-soft));color:var(--ink)}
+.chip.absent{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+#matrix tbody tr{cursor:pointer}
+#matrix tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#matrix thead th:nth-child(2){border-top:2px solid var(--l-install)} #matrix thead th:nth-child(3){border-top:2px solid var(--l-build)}
+#matrix thead th:nth-child(4){border-top:2px solid var(--l-dig)}
+.hint{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.whatif .wi{display:flex;align-items:center;gap:9px;font-size:13px;margin-top:8px;cursor:pointer}
+.whatif .wi input{width:16px;height:16px;accent-color:var(--l-dig)}
+.wiOut{font-size:13px;color:var(--muted);margin:6px 0 2px 25px;opacity:.55;transition:opacity 140ms ease}
+.wiOut.on{opacity:1;color:var(--ink)}
+
+/* country drawer */
+.scrim{position:fixed;inset:0;background:rgba(12,11,22,.42);z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);z-index:50;background:var(--surface);
+  border-left:1px solid var(--line);box-shadow:-18px 0 44px rgba(12,11,30,.18);overflow-y:auto;padding:18px 20px 26px}
+.dhead h3{padding-right:34px}
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:4px;max-width:90%}
+.dhead img{width:28px;height:28px;border-radius:50%}
+.dhead h3{font-size:22px}
+.dclose{position:absolute;top:14px;right:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:18px;line-height:1}
+.dsub{color:var(--muted);font-size:12.5px;margin:2px 0 14px}
+.dsub b{color:var(--ink);font-weight:600}
+.dlink{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;border-left:4px solid var(--lc,var(--line))}
+.dlink .row1{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dlink .row1 b{font-size:13px}
+.dlink .ev{font-size:12.5px;color:var(--muted);line-height:1.4}
+.dmiss{background:var(--surface2);border-radius:12px;padding:12px 13px;margin-top:6px}
+.dmiss h4{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dmiss p{margin:0 0 8px;font-size:13.5px}
+.dpart{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.dpart img{width:18px;height:18px;border-radius:50%}
+.dpart span{color:var(--muted);font-size:12px;margin-left:auto;text-align:right;max-width:58%}
+.dfoot{margin-top:12px;font-size:12px;color:var(--muted)}
+@media (max-width:1100px){.highlights{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.highlights{grid-template-columns:1fr}.hl{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:10px}.hl .hn{font-size:22px}.hl .ht{flex:1 1 60%}.hl .go{display:none}}
+
 @media (max-width:1100px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wrap{padding:18px 18px 32px}
@@ -197,13 +259,14 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     </button>
   </header>
 
-  <section class="kpis" id="kpis" aria-label="Headline figures"></section>
+  <section class="highlights" id="highlights" aria-label="Five things the data show"></section>
 
   <main id="main">
   <section class="hero card" aria-labelledby="hProfiles">
     <div class="sechead">
-      <h2 id="hProfiles">Country profiles</h2>
+      <h2 id="hProfiles">The chain, country by country</h2>
     </div>
+    <p class="hint">Click a country for its missing link and who holds it.</p>
     <table id="matrix">
       <thead><tr>
         <th scope="col">Country</th>
@@ -278,6 +341,15 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <p class="figsub">Best world rank in mining or refining of copper, nickel, cobalt or lithium, 2024 to 2025. A band marks the top ten.</p>
       <div class="chart" id="chart-dig" role="img" aria-label="Bar chart: best world rank in mining or refining of copper, nickel, cobalt or lithium, seven countries"></div>
     </article>
+    <div class="card chartcard whatif" id="whatif">
+      <div class="fig">What if</div>
+      <p class="figtitle">Two definitions change who holds the link</p>
+      <label class="wi"><input type="checkbox" id="wiMn"><span>Include manganese with copper, nickel, cobalt and lithium</span></label>
+      <p class="wiOut" id="wiMnOut">South Africa to Dig: Present. It is the world&rsquo;s largest producer of manganese, 38 per cent of world output.</p>
+      <label class="wi"><input type="checkbox" id="wiMine"><span>Count mining only, not refining</span></label>
+      <p class="wiOut" id="wiMineOut">India to Dig: Absent. Its #7 world position is copper refining.</p>
+      <p class="tblnote" style="padding-left:0">Both cases are the paper&rsquo;s own sensitivities (pages 9, 11).</p>
+    </div>
     <div class="card tblwrap">
       <table id="t-dig"><thead><tr>
         <th scope="col">Country</th><th scope="col">World first</th>
@@ -326,7 +398,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
   <footer class="foot" id="foot"></footer>
 </div>
-
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName" hidden>
+  <button class="dclose" id="drawerClose" aria-label="Close">×</button>
+  <div id="drawerBody"></div>
+</aside>
 <script src="vendor/echarts.min.js"></script>
 <script>
 window.IBD={"title":"Install, Build, Dig","scope":"Ten non-Western countries measured on three links: installing solar and wind, building the equipment, and digging and refining the minerals","year":2024,"published":"2026-12-17","licence":"CC-BY 4.0","totals":{"countries":10,"population_m":3860,"gdp_bn":30003},"thresholds":{"install":{"strong":30,"present":10,"unit":"per cent of installed power capacity"},"build":{"strong_gw":10,"present_gw":2,"unit":"GW or GWh a year","rule":"Strong: 10 GW or GWh in at least two of the three products. Present: 2 GW or GWh in at least one."},"dig":{"strong":3,"present":10,"unit":"best world rank, four minerals"}},"countries":[{"name":"China","iso":"CHN","pop_m":1419,"gdp_bn":18945,"sw_cap":43,"sw_gen":18,"best_rank":1,"install":"Strong","build":"Strong","dig":"Strong","profile":"Full chain, deep","best_rank_what":"copper refining"},{"name":"India","iso":"IND","pop_m":1451,"gdp_bn":3761,"sw_cap":28,"sw_gen":11,"best_rank":7,"install":"Present","build":"Strong","dig":"Present","profile":"Full chain, thin","best_rank_what":"copper refining"},{"name":"Brazil","iso":"BRA","pop_m":212,"gdp_bn":2186,"sw_cap":35,"sw_gen":24,"best_rank":6,"install":"Strong","build":"Present","dig":"Present","profile":"Full chain, thin","best_rank_what":"lithium mining"},{"name":"Türkiye","iso":"TUR","pop_m":87,"gdp_bn":1358,"sw_cap":28,"sw_gen":18,"best_rank":11,"install":"Present","build":"Present","dig":"Absent","profile":"One missing link","best_rank_what":"cobalt mining"},{"name":"Chile","iso":"CHL","pop_m":20,"gdp_bn":330,"sw_cap":42,"sw_gen":34,"best_rank":1,"install":"Strong","build":"Absent","dig":"Strong","profile":"One missing link","best_rank_what":"copper mining"},{"name":"Indonesia","iso":"IDN","pop_m":283,"gdp_bn":1396,"sw_cap":1.1,"sw_gen":0.5,"best_rank":1,"install":"Absent","build":"Present","dig":"Strong","profile":"One missing link","gen_note":"below 1 per cent","best_rank_what":"nickel mining"},{"name":"South Africa","iso":"ZAF","pop_m":64,"gdp_bn":401,"sw_cap":20,"sw_gen":12,"best_rank":11,"install":"Present","build":"Absent","dig":"Absent","profile":"Install only","best_rank_what":"cobalt refining"},{"name":"Kenya","iso":"KEN","pop_m":56,"gdp_bn":119,"sw_cap":27,"sw_gen":20,"best_rank":null,"install":"Present","build":"Absent","dig":"Absent","profile":"Install only","gen_note":"about, 2023"},{"name":"Saudi Arabia","iso":"SAU","pop_m":34,"gdp_bn":1254,"sw_cap":6.9,"sw_gen":2,"best_rank":null,"install":"Absent","build":"Absent","dig":"Absent","profile":"Not yet"},{"name":"Nigeria","iso":"NGA","pop_m":233,"gdp_bn":252,"sw_cap":1.6,"sw_gen":0.5,"best_rank":null,"install":"Absent","build":"Absent","dig":"Absent","profile":"Not yet","cap_note":"likely understated","gen_note":"below 1 per cent"}],"manufacturing":[{"iso":"CHN","pv_low":1170,"pv_high":1170,"wind_low":98,"wind_high":98,"batt_low":2500,"batt_high":2500},{"iso":"IND","pv_low":65,"pv_high":91,"wind_low":12,"wind_high":18,"batt_low":1,"batt_high":2},{"iso":"TUR","pv_low":13,"pv_high":13,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"IDN","pv_low":5,"pv_high":7,"wind_low":null,"wind_high":null,"batt_low":10,"batt_high":10},{"iso":"BRA","pv_low":null,"pv_high":null,"wind_low":3,"wind_high":5,"batt_low":null,"batt_high":null},{"iso":"ZAF","pv_low":1.1,"pv_high":1.1,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"NGA","pv_low":0.1,"pv_high":0.3,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"SAU","pv_low":0,"pv_high":0,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"KEN","pv_low":null,"pv_high":null,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"CHL","pv_low":0,"pv_high":0,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null}],"trade":[{"iso":"CHN","pv_x":28.0,"pv_m":0.13,"wind_x":1.19,"wind_m":0.0,"batt_x":61.1,"batt_m":2.42},{"iso":"IND","pv_x":1.49,"pv_m":2.88,"wind_x":0.22,"wind_m":0.01,"batt_x":0.09,"batt_m":2.8},{"iso":"IDN","pv_x":0.56,"pv_m":0.08,"wind_x":null,"wind_m":0.0,"batt_x":0.6,"batt_m":0.42},{"iso":"TUR","pv_x":0.24,"pv_m":0.04,"wind_x":0.0,"wind_m":0.61,"batt_x":0.09,"batt_m":1.25},{"iso":"BRA","pv_x":0.0,"pv_m":2.88,"wind_x":0.0,"wind_m":0.4,"batt_x":0.01,"batt_m":0.68},{"iso":"ZAF","pv_x":0.04,"pv_m":0.34,"wind_x":0.0,"wind_m":0.49,"batt_x":0.1,"batt_m":0.44},{"iso":"SAU","pv_x":0.0,"pv_m":1.67,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.44},{"iso":"CHL","pv_x":0.0,"pv_m":0.08,"wind_x":null,"wind_m":0.34,"batt_x":0.0,"batt_m":0.08},{"iso":"KEN","pv_x":0.0,"pv_m":0.04,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.03},{"iso":"NGA","pv_x":null,"pv_m":0.09,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.04}],"minerals":[{"iso":"CHN","first":"Copper refining, about 45 per cent of world; cobalt refining, about 75 to 80 per cent; lithium refining, about 65 per cent","second":"Lithium mining; nickel refining","third":null},{"iso":"IDN","first":"Nickel mining; nickel refining, more than 40 per cent of world","second":"Cobalt mining, about 14 per cent","third":null},{"iso":"CHL","first":"Copper mining","second":"Lithium refining, more than 25 per cent","third":"Lithium mining; copper refining, about 6.5 per cent"}],"profiles":[{"name":"Full chain, deep","countries":["China"],"missing":"None","route":"Keep supply chains open and invest in partners' missing links, as its firms already do. Other countries' plans need to assume Chinese cost levels.","partners":"All"},{"name":"Full chain, thin","countries":["India","Brazil"],"missing":"India: Dig. Brazil: Build","route":"India: secure minerals through long-term offtake and equity partnerships. Brazil: use its installed base, wind industry and minerals to anchor battery and module plants.","partners":"India with Chile and Indonesia; Brazil with India and Chile"},{"name":"One missing link","countries":["Türkiye","Chile","Indonesia"],"missing":"Türkiye: Dig. Chile: Build. Indonesia: Install","route":"Türkiye: mineral supply partnerships. Chile: move from refining into battery materials and components. Indonesia: deploy solar and wind at home and upgrade the grid.","partners":"With each other, and with India or Brazil"},{"name":"Install only","countries":["South Africa","Kenya"],"missing":"Build and Dig","route":"Integrate what is built: grids and storage. Use local assembly of electric two-wheelers as a first step into manufacturing. South Africa: build on manganese and platinum-group metals.","partners":"India for two-wheeler supply chains"},{"name":"Not yet","countries":["Saudi Arabia","Nigeria"],"missing":"All three","route":"Saudi Arabia: scale deployment and domestic manufacturing with its own capital. Nigeria: start with access, through distributed solar and mini-grids.","partners":null}],"source":{"publisher":"FSR Global","title":"Install, Build, Dig: how ten non-Western countries are making the energy transition, and the links each of them is missing","series":"Policy Paper 2026/08","date":"December 2026","authors":"Jean-Michel Glachant and Swetha Ravi Kumar, with Ramakrishnan Atreya","url":"https://fsrglobal.org/install-build-dig-the-energy-transition-outside-the-west/"},"counts":{"renewables_outgrew_fossil":9,"active_on_one_link":8},"data_years":"2013 to 2025; headline year 2024","scope_short":"Ten countries, three links: install, build, dig"};
@@ -345,9 +421,9 @@ function byOrder(list){ return list.slice().sort(function(a,b){ return ORDER.ind
 function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
 function fmt(v, d){ if(v===null||v===undefined) return "—"; return Number(v).toLocaleString("en-GB",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
 function el(tag, attrs, html){ var e=document.createElement(tag); if(attrs) Object.keys(attrs).forEach(function(k){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k, attrs[k]); }); if(html!==undefined) e.innerHTML=html; return e; }
-function gradeCell(g){
+function gradeCell(g, link){
   var k = g === "Strong" ? "strong" : g === "Present" ? "present" : "absent";
-  return '<span class="chip '+k+'">'+g+'</span>';
+  return '<span class="chip '+k+(link ? ' l-'+link : '')+'">'+g+'</span>';
 }
 
 /* ---------- header ---------- */
@@ -357,31 +433,24 @@ function setScope(){ scopeEl.textContent = window.innerWidth < 640 && D.scope_sh
 setScope();
 window.addEventListener("resize", setScope);
 
-/* ---------- kpis ---------- */
-var faster = D.counts.renewables_outgrew_fossil;
-var active = D.counts.active_on_one_link;
-var ICON = {
-  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
-  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 14.3c2 .6 3.5 2.5 3.5 5"/>',
-  coins: '<ellipse cx="12" cy="6.5" rx="7.5" ry="3"/><path d="M4.5 6.5v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/><path d="M4.5 11.5v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/>',
-  trend: '<path d="M3 17l6-6 4 4 7-7"/><path d="M15 8h5v5"/>',
-  link: '<path d="M9.5 14.5l5-5"/><path d="M7.5 12.5l-2 2a3.5 3.5 0 0 0 5 5l2-2"/><path d="M16.5 11.5l2-2a3.5 3.5 0 0 0-5-5l-2 2"/>'
-};
-var kpis = [
-  ["Countries", D.totals.countries, "", "In the sample"],
-  ["Population", (D.totals.population_m/1000).toFixed(2), "bn", "About half the world"],
-  ["GDP", "US$"+(D.totals.gdp_bn/1000).toFixed(1), "tn", "Nominal, 2024"],
-  ["Renewables outgrew fossil fuels", faster+" of 10", "", "Non-hydro, 2013 to 2024"],
-  ["Active on at least one link", active+" of 10", "", "Not absent on all three"]
+/* ---------- highlights ---------- */
+var hl = document.getElementById("highlights");
+var HLS = [
+  { n:"9 of 10", t:"Non-hydro renewables grew faster than fossil fuels", x:"2013 to 2024", act:"tab:install", link:"install", go:"See the install data" },
+  { n:"2% \u2192 42%", t:"Chile's solar and wind share of power capacity", x:"2013 to 2024", act:"country:CHL", link:"install", go:"Open Chile" },
+  { n:"1 of 10", t:"Countries strong on all three links, at scale", x:"China", act:"country:CHN", link:null, go:"Open China" },
+  { n:"5", t:"Transition profiles, from full chain to not yet", x:"Ten countries", act:"scroll:chain", link:null, go:"See the chain" },
+  { n:"7", t:"Top-three world mineral positions held by Chile and Indonesia", x:"Copper, nickel, cobalt, lithium", act:"tab:dig", link:"dig", go:"See the mineral ranks" }
 ];
-var kp = document.getElementById("kpis");
-kpis.forEach(function(k){
-  var card = el("div",{class:"kpi"});
-  var ic = Object.keys(ICON)[kpis.indexOf(k)];
-  card.innerHTML = '<span class="kic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICON[ic]+'</svg></span>'+
-    '<div><span class="n">'+k[1]+'</span>'+(k[2]?'<span class="u">'+k[2]+'</span>':'')+'</div>'+
-    '<div class="l">'+k[0]+'</div>'+(k[3]?'<div class="kn">'+k[3]+'</div>':'');
-  kp.appendChild(card);
+HLS.forEach(function(h){
+  var b = el("button",{class:"hl", type:"button", "data-act":h.act, "data-link":h.link||""});
+  b.innerHTML = '<span class="hn">'+h.n+'</span><span class="ht">'+h.t+'</span><span class="hx">'+h.x+'</span><span class="go">'+h.go+' \u2192</span>';
+  b.addEventListener("click", function(){
+    if(h.act.indexOf("tab:")===0){ var t=h.act.slice(4); showTab(t); document.getElementById("p-"+t).scrollIntoView({behavior:"smooth",block:"start"}); }
+    else if(h.act.indexOf("country:")===0) openCountry(h.act.slice(8));
+    else if(h.act==="scroll:chain") document.getElementById("hProfiles").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  hl.appendChild(b);
 });
 
 var FLAG2 = {CHN:"cn",BRA:"br",IND:"in",CHL:"cl",TUR:"tr",IDN:"id",KEN:"ke",ZAF:"za",SAU:"sa",NGA:"ng"};
@@ -396,10 +465,12 @@ var rows = D.countries.slice().sort(function(a,b){
 });
 var mtb = document.querySelector("#matrix tbody");
 rows.forEach(function(c){
-  var tr = el("tr");
+  var tr = el("tr",{class:"crow", "data-iso":c.iso, tabindex:"0", "aria-label":c.name+": open the country profile"});
   tr.innerHTML = countryCell(c)+
-    '<td>'+gradeCell(c.install)+'</td><td>'+gradeCell(c.build)+'</td><td>'+gradeCell(c.dig)+'</td>'+
+    '<td>'+gradeCell(c.install,"install")+'</td><td>'+gradeCell(c.build,"build")+'</td><td>'+gradeCell(c.dig,"dig")+'</td>'+
     '<td class="gtext">'+c.profile+'</td>';
+  tr.addEventListener("click", function(){ openCountry(c.iso); });
+  tr.addEventListener("keydown", function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openCountry(c.iso); } });
   mtb.appendChild(tr);
 });
 document.getElementById("matrixNote").textContent = "Nigeria: solar and wind share of capacity is likely understated. Kenya: generation share is for 2023.";
@@ -418,7 +489,7 @@ function rng(low, high, d){
 }
 fillTable("#t-install", rows.map(function(c){
   var gen = c.sw_gen < 1 ? "&lt;1" : fmt(c.sw_gen, c.sw_gen < 10 ? 1 : 0);
-  return countryCell(c)+'<td class="num">'+fmt(c.sw_cap,1)+(c.cap_note?' &dagger;':'')+'</td><td class="num">'+gen+'</td><td>'+gradeCell(c.install)+'</td>';
+  return countryCell(c)+'<td class="num">'+fmt(c.sw_cap,1)+(c.cap_note?' &dagger;':'')+'</td><td class="num">'+gen+'</td><td>'+gradeCell(c.install,"install")+'</td>';
 }), "Share of installed power capacity and share of electricity generated, 2024. † Likely understated. Kenya generation share is for 2023.");
 
 fillTable("#t-build",
@@ -428,7 +499,7 @@ fillTable("#t-build",
   }).map(function(c){
     var m = mfg[c.iso] || {};
     return countryCell(c)+'<td class="num">'+rng(m.pv_low,m.pv_high,1)+'</td><td class="num">'+
-      rng(m.wind_low,m.wind_high,0)+'</td><td class="num">'+rng(m.batt_low,m.batt_high,0)+'</td><td>'+gradeCell(c.build)+'</td>';
+      rng(m.wind_low,m.wind_high,0)+'</td><td class="num">'+rng(m.batt_low,m.batt_high,0)+'</td><td>'+gradeCell(c.build,"build")+'</td>';
   }), "Estimated nameplate capacity, authors' estimates. A dash means no plant of 2 GW or more was identified, or none was found; Türkiye battery cell capacity was not verified.");
 
 fillTable("#t-dig", D.minerals.map(function(m){
@@ -450,7 +521,7 @@ function annexRows(){
       '<td class="num" data-v="'+c.sw_cap+'">'+fmt(c.sw_cap,1)+'</td>'+
       '<td class="num" data-v="'+(c.sw_gen||0)+'">'+(c.sw_gen<1?'&lt;1':fmt(c.sw_gen,0))+'</td>'+
       '<td class="num" data-v="'+(c.best_rank||99)+'">'+(c.best_rank?("#"+c.best_rank):"—")+'</td>'+
-      '<td data-v="'+c.install+'">'+gradeCell(c.install)+'</td><td data-v="'+c.build+'">'+gradeCell(c.build)+'</td><td data-v="'+c.dig+'">'+gradeCell(c.dig)+'</td>'+
+      '<td data-v="'+c.install+'">'+gradeCell(c.install,"install")+'</td><td data-v="'+c.build+'">'+gradeCell(c.build,"build")+'</td><td data-v="'+c.dig+'">'+gradeCell(c.dig,"dig")+'</td>'+
       '<td class="gtext">'+c.profile+'</td>' };
   });
 }
@@ -531,7 +602,13 @@ tabs.forEach(function(t){
 
 /* ---------- charts ---------- */
 var charts = {};
-var C = function(){ return {accent:css("--accent-fill"), neutral:css("--neutral"), ink:css("--ink"), muted:css("--muted"), line:css("--line"), surface:css("--surface")}; };
+var C = function(){ var v=function(n){ return css(n); };
+  return {accent:v("--accent-fill"), neutral:v("--neutral"), ink:v("--ink"), muted:v("--muted"), line:v("--line"), surface:v("--surface"),
+          inst:v("--l-install"), bld:v("--l-build"), dig:v("--l-dig")}; };
+function rgba(hex, a){ hex=(hex||"").trim(); if(hex[0]!=="#") return hex;
+  if(hex.length===4) hex="#"+hex[1]+hex[1]+hex[2]+hex[2]+hex[3]+hex[3];
+  var n=parseInt(hex.slice(1),16);
+  return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"; }
 function base(){
   var c = C();
   return {
@@ -580,14 +657,14 @@ chartDefs.install = function(){
   opt.series = [
     { name: "Share of capacity", type: "bar", barWidth: 9, barGap: "30%",
       data: list.map(function(d){ return d.sw_cap; }),
-      itemStyle: { color: c.accent, borderRadius: [0,3,3,0] },
+      itemStyle: { color: c.inst, borderRadius: [0,3,3,0] },
       label: { show: true, position: "right", color: c.muted, fontSize: 11, formatter: function(p){ return p.value; } } },
     { name: "Share of generation", type: "bar", barWidth: 9,
       data: list.map(function(d){ return d.sw_gen < 1 ? { value: d.sw_gen, label: { formatter: "<1" } } : d.sw_gen; }),
       itemStyle: { color: c.neutral, borderRadius: [0,3,3,0] },
       label: { show: true, position: "right", color: c.muted, fontSize: 11, formatter: function(p){ return p.value; } } }
   ];
-  return bands(opt, [[10, 30, "present", "rgba(74,59,156,.10)"], [30, 50, "strong", "rgba(74,59,156,.20)"]]);
+  return bands(opt, [[10, 30, "present", rgba(c.inst,.10)], [30, 50, "strong", rgba(c.inst,.22)]]);
 };
 chartDefs.build = function(){
   var c = C();
@@ -605,9 +682,9 @@ chartDefs.build = function(){
       var m = mfg[d.iso];
       return { value: Math.sqrt(m.pv_low * m.pv_high), label: { formatter: rng(m.pv_low, m.pv_high, 1) } };
     }),
-    itemStyle: { color: c.accent, borderRadius: [0,3,3,0] },
+    itemStyle: { color: c.bld, borderRadius: [0,3,3,0] },
     label: { show: true, position: "right", color: c.muted, fontSize: 11 } }];
-  return bands(opt, [[2, 10, "present", "rgba(74,59,156,.10)"], [10, 4000, "strong", "rgba(74,59,156,.20)"]]);
+  return bands(opt, [[2, 10, "present", rgba(c.bld,.10)], [10, 4000, "strong", rgba(c.bld,.22)]]);
 };
 chartDefs.dig = function(){
   var c = C();
@@ -621,9 +698,9 @@ chartDefs.dig = function(){
                 axisLabel: { color: c.muted, fontSize: 11, formatter: function(v){ return "#" + v; } } };
   opt.series = [{ name: "Best world rank", type: "bar", barWidth: 11,
     data: list.map(function(d){ return d.best_rank; }),
-    itemStyle: { color: c.accent, borderRadius: [3,0,0,3] },
+    itemStyle: { color: c.dig, borderRadius: [3,0,0,3] },
     label: { show: true, position: "left", color: c.muted, fontSize: 11, formatter: function(p){ return "#" + p.value; } } }];
-  return bands(opt, [[3, 10, "top ten", "rgba(74,59,156,.10)"], [10, 12, "", "rgba(0,0,0,0)"]]);
+  return bands(opt, [[3, 10, "top ten", rgba(c.dig,.10)], [10, 12, "", "rgba(0,0,0,0)"]]);
 };
 chartDefs.trade = function(){
   var c = C();
@@ -636,7 +713,7 @@ chartDefs.trade = function(){
   opt.series = [
     { name: "Exports", type: "bar", barWidth: 9, barGap: "30%",
       data: list.map(function(d){ return Math.max(trd[d.iso].batt_x || 0.01, 0.01); }),
-      itemStyle: { color: c.accent, borderRadius: [0,3,3,0] } },
+      itemStyle: { color: c.ink, borderRadius: [0,3,3,0] } },
     { name: "Imports", type: "bar", barWidth: 9,
       data: list.map(function(d){ return Math.max(trd[d.iso].batt_m || 0.01, 0.01); }),
       itemStyle: { color: c.neutral, borderRadius: [0,3,3,0] } }
@@ -661,6 +738,15 @@ function draw(name){
   }
   charts[name].resize();
 }
+
+/* ---------- what-if toggles ---------- */
+(function(){
+  function bind(id, out){
+    var el=document.getElementById(id), o=document.getElementById(out);
+    el.addEventListener("change", function(){ o.classList.toggle("on", el.checked); });
+  }
+  bind("wiMn","wiMnOut"); bind("wiMine","wiMineOut");
+})();
 
 /* ---------- theme ---------- */
 var themeBtn = document.getElementById("themeBtn");
@@ -738,6 +824,85 @@ window.addEventListener("resize", function(){
   Object.keys(charts).forEach(function(k){ if(charts[k]) charts[k].resize(); });
 });
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) drawContour(true); });
+
+/* ---------- country drawer ---------- */
+var drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim"), dBody=document.getElementById("drawerBody");
+var lastFocus=null;
+function evInstall(c){
+  var g = c.sw_gen < 1 ? "under 1 per cent" : fmt(c.sw_gen, c.sw_gen<10?1:0)+" per cent";
+  return fmt(c.sw_cap, c.sw_cap>=10?0:1)+" per cent of installed capacity, "+g+" of generation, 2024"+(c.iso==="KEN"?" (generation 2023)":"");
+}
+function evBuild(c){
+  var m=mfg[c.iso]||{};
+  if(m.pv_low===null||m.pv_low===undefined||!(m.pv_high>0)) return "No plant of 2 GW or more identified";
+  var bits=[];
+  if(m.pv_high>0) bits.push("PV modules "+rng(m.pv_low,m.pv_high, m.pv_high>=100?0:1)+" GW a year");
+  if(m.wind_high>0) bits.push("wind turbines "+rng(m.wind_low,m.wind_high,0)+" GW");
+  if(m.batt_high>0) bits.push("battery cells "+rng(m.batt_low,m.batt_high,0)+" GWh");
+  if(c.iso==="CHN") bits[0] += " (83 per cent of the world)";
+  return bits.join(", ");
+}
+var mins = {}; D.minerals.forEach(function(m){ mins[m.iso]=m; });
+function evDig(c){
+  if(!c.best_rank) return "No top-ten world position";
+  var m = mins[c.iso] || {};
+  var bits = ["#"+c.best_rank+" in the world"+(c.best_rank_what?", "+c.best_rank_what:"")];
+  function add(txt){ var t=txt.charAt(0).toLowerCase()+txt.slice(1); if(bits.join(" ").toLowerCase().indexOf(t.split(",")[0].toLowerCase())===-1) bits.push(t); }
+  if(m.first && m.first.length < 90) add(m.first);
+  if(m.second && m.second.length < 60) add(m.second);
+  return bits.join("; ");
+}
+function openCountry(iso){
+  var c=byIso[iso]; if(!c) return;
+  lastFocus=document.activeElement;
+  var links=[["install","Install"],["build","Build"],["dig","Dig"]];
+  var html='<div class="dhead"><img src="vendor/flags/'+flagIso(c)+'.svg" alt="" width="28" height="28"><h3 id="drawerName">'+c.name+'</h3></div>'+
+    '<p class="dsub">Profile: <b>'+c.profile+'</b></p>';
+  links.forEach(function(L){
+    var ev=L[0]==="install"?evInstall(c):L[0]==="build"?evBuild(c):evDig(c);
+    html+='<div class="dlink l-'+L[0]+'"><div class="row1"><b>'+L[1]+'</b>'+gradeCell(c[L[0]],L[0])+'</div><div class="ev">'+ev+'</div></div>';
+  });
+  var absent=links.filter(function(L){ return c[L[0]]==="Absent"; });
+  var missing=absent.length?absent[0]:null;
+  html+='<div class="dmiss">';
+  if(!missing){
+    if(c.install==="Strong" && c.build==="Strong" && c.dig==="Strong"){
+      html+='<h4>Missing link</h4><p>None. Holds all three links at scale.</p>';
+    } else {
+      var pres=links.filter(function(L){ return c[L[0]]==="Present"; }).map(function(L){ return L[1]; });
+      html+='<h4>Missing link</h4><p>'+pres.join(" and ")+' present, not yet strong.</p>';
+    }
+  } else {
+    var label=missing[1];
+    html+='<h4>Missing link</h4><p>'+c.name+' misses '+label+'.</p>';
+    var strong=D.countries.filter(function(o){ return o.iso!==c.iso && o[missing[0]]==="Strong"; });
+    if(strong.length){
+      html+='<h4>Strong on '+label+'</h4>';
+      strong.forEach(function(o){
+        var ev=missing[0]==="install"?fmt(o.sw_cap,1)+" per cent of capacity":missing[0]==="build"?evBuild(o):evDig(o);
+        html+='<div class="dpart"><img src="vendor/flags/'+flagIso(o)+'.svg" alt="" width="18" height="18">'+o.name+'<span>'+ev+'</span></div>';
+      });
+    }
+  }
+  html+='</div><p class="dfoot"><a href="#" id="drawerLens">Open the '+(missing?missing[1]:"Install")+' data \u2192</a></p>';
+  dBody.innerHTML=html;
+  drawer.hidden=false; scrim.hidden=false;
+  document.body.style.overflow="hidden";
+  document.getElementById("drawerClose").focus();
+  var lens=document.getElementById("drawerLens");
+  lens.addEventListener("click", function(e){
+    e.preventDefault(); closeDrawer();
+    var t=missing?missing[0]:"install"; showTab(t);
+    document.getElementById("p-"+t).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function closeDrawer(){
+  drawer.hidden=true; scrim.hidden=true; document.body.style.overflow="";
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+scrim.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !drawer.hidden) closeDrawer(); });
 
 /* ---------- footer ---------- */
 var s = D.source;
