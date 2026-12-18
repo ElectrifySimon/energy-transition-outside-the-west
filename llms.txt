@@ -2,8 +2,8 @@
 
 > Interactive dashboard: ten non-Western countries measured on three links of the energy transition — installing solar and wind, building the equipment, and digging and refining the minerals. Each country is scored Strong, Present or Absent on each link, with the link it is missing.
 
-- Page: https://electrifysimon.github.io/install-build-dig/
-- Data: https://electrifysimon.github.io/install-build-dig/data/dashboard.json
+- Page: https://electrifysimon.github.io/energy-transition-outside-the-west/
+- Data: https://electrifysimon.github.io/energy-transition-outside-the-west/data/dashboard.json
 - Year: 2024
 - Published: 2026-12-17
 - Licence: CC-BY 4.0
@@ -19,7 +19,7 @@
 
 ## Source
 
-FSR Global, "Install, Build, Dig: how ten non-Western countries are making the energy transition, and the links each of them is missing", Policy Paper 2026/08, December 2026, Jean-Michel Glachant and Swetha Ravi Kumar with Ramakrishnan Atreya. https://fsrglobal.org/install-build-dig-the-energy-transition-outside-the-west/
+FSR Global, "Install, Build, Dig: how ten non-Western countries are making the energy transition, and the links each of them is missing", Policy Paper 2026/08, December 2026, Jean-Michel Glachant and Swetha Ravi Kumar with Ramakrishnan Atreya. https://fsrglobal.org/energy-transition-outside-the-west-the-energy-transition-outside-the-west/
 
 ## Licence
 

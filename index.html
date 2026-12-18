@@ -27,6 +27,7 @@
   --accent:#4a3b9c; --accent-fill:#4a3b9c; --accent-ink:#f7f6ff;
   --accent-soft:rgba(74,59,156,.14); --accent-mid:rgba(74,59,156,.42);
   --absent:#a9a8a2;
+  --neutral:#9a9aa6;
   --e1:0 1px 2px rgba(20,18,40,.05);
   --e2:0 1px 2px rgba(20,18,40,.05),0 10px 26px rgba(20,18,40,.06);
   --radius:14px; --r-sm:10px;
@@ -38,6 +39,7 @@
   --accent:#a394ff; --accent-fill:#7d6ce6; --accent-ink:#0e0c19;
   --accent-soft:rgba(163,148,255,.16); --accent-mid:rgba(163,148,255,.46);
   --absent:#3a3850;
+  --neutral:#6d6b85;
   --e1:inset 0 1px 0 rgba(255,255,255,.05);
   --e2:inset 0 1px 0 rgba(255,255,255,.05),0 14px 34px rgba(0,0,0,.45);
 }
@@ -103,7 +105,10 @@ tbody tr:last-child td{border-bottom:none}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .cname{font-weight:500}
 .gtext{color:var(--muted);font-size:12.5px}
-.g-strong .gtext{color:var(--ink)}
+.grade{font-size:13px}
+.grade.g-strong{font-weight:600;color:var(--ink)}
+.grade.g-present{color:var(--ink)}
+.grade.g-absent{color:var(--muted)}
 .note{font-size:12px;color:var(--muted);padding:9px 2px 12px;margin:0}
 
 .tabrow{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
@@ -122,7 +127,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .fig{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .figtitle{font-size:15px;font-weight:600;font-family:"Bricolage Grotesque",sans-serif}
 .figsub{font-size:12px;color:var(--muted);margin-top:3px}
-.chart{width:100%;height:340px;margin-top:6px}
+.chart{width:100%;height:310px;margin-top:6px}
 .chart .lbl{font-size:11.5px;fill:var(--ink)}
 
 .tblwrap{max-height:none;overflow:auto}
@@ -180,11 +185,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <section class="hero card" aria-labelledby="hProfiles">
     <div class="sechead">
       <h2 id="hProfiles">Country profiles</h2>
-      <div class="legend" aria-hidden="true">
-        <span><i class="sq s-strong"></i>Strong</span>
-        <span><i class="sq s-present"></i>Present</span>
-        <span><i class="sq s-absent"></i>Absent</span>
-      </div>
     </div>
     <table id="matrix">
       <thead><tr>
@@ -213,7 +213,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       Trade</button>
     <button class="tab" role="tab" id="tab-annex" aria-controls="p-annex" aria-selected="false" tabindex="-1" data-tab="annex">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>
-      Data</button>
+      All data</button>
     </div>
     <button class="export" id="exportBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>
@@ -224,7 +224,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <article class="card chartcard">
       <div class="fig">Figure 1</div>
       <h3 class="figtitle">Solar and wind share of power capacity, and of generation</h3>
-      <p class="figsub">Per cent of installed capacity and of electricity generated, 2024; Kenya generation, 2023. Dashed lines mark 10 per cent (present) and 30 per cent (strong).</p>
+      <p class="figsub">Per cent of installed capacity and of electricity generated, 2024; Kenya generation, 2023. Bands mark 10 per cent (present) and 30 per cent (strong).</p>
       <div class="chart" id="chart-install" role="img" aria-label="Bar chart: solar and wind share of installed power capacity and of generation, ten countries, 2024"></div>
     </article>
     <div class="card tblwrap">
@@ -240,7 +240,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <article class="card chartcard">
       <div class="fig">Figure 2</div>
       <h3 class="figtitle">China accounts for 83 per cent of world PV module capacity</h3>
-      <p class="figsub">Estimated manufacturing capacity, GW a year, 2024, logarithmic scale. Dashed lines mark 2 GW (present) and 10 GW (strong).</p>
+      <p class="figsub">Estimated manufacturing capacity, GW a year, 2024, logarithmic scale. Bands mark 2 GW (present) and 10 GW (strong).</p>
       <div class="chart" id="chart-build" role="img" aria-label="Bar chart on a logarithmic scale: estimated PV module manufacturing capacity, GW a year, six countries, 2024"></div>
     </article>
     <div class="card tblwrap">
@@ -257,7 +257,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <article class="card chartcard">
       <div class="fig">Figure 3</div>
       <h3 class="figtitle">Three countries hold every top-three mineral position in the sample</h3>
-      <p class="figsub">Best world rank in mining or refining of copper, nickel, cobalt or lithium, 2024 to 2025. Dashed lines mark third and tenth place.</p>
+      <p class="figsub">Best world rank in mining or refining of copper, nickel, cobalt or lithium, 2024 to 2025. A band marks the top ten.</p>
       <div class="chart" id="chart-dig" role="img" aria-label="Bar chart: best world rank in mining or refining of copper, nickel, cobalt or lithium, seven countries"></div>
     </article>
     <div class="card tblwrap">
@@ -328,8 +328,7 @@ function css(v){ return getComputedStyle(document.documentElement).getPropertyVa
 function fmt(v, d){ if(v===null||v===undefined) return "—"; return Number(v).toLocaleString("en-GB",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
 function el(tag, attrs, html){ var e=document.createElement(tag); if(attrs) Object.keys(attrs).forEach(function(k){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k, attrs[k]); }); if(html!==undefined) e.innerHTML=html; return e; }
 function gradeCell(g){
-  var cls = "sq s-"+g.toLowerCase();
-  return '<i class="'+cls+'"></i><span class="gtext">'+g+'</span>';
+  return '<span class="grade g-'+(g === "Strong" ? "strong" : g === "Present" ? "present" : "absent")+'">'+g+'</span>';
 }
 
 /* ---------- header ---------- */
@@ -490,7 +489,7 @@ tabs.forEach(function(t){
 
 /* ---------- charts ---------- */
 var charts = {};
-var C = function(){ return {accent:css("--accent-fill"), mid:"rgba(74,59,156,.36)", ink:css("--ink"), muted:css("--muted"), line:css("--line"), surface:css("--surface")}; };
+var C = function(){ return {accent:css("--accent-fill"), neutral:css("--neutral"), ink:css("--ink"), muted:css("--muted"), line:css("--line"), surface:css("--surface")}; };
 function base(){
   var c = C();
   return {
@@ -507,9 +506,26 @@ function base(){
              axisLabel: { color: c.ink, fontSize: 12 } }
   };
 }
-function thresholdLines(opt, values, fmtFn){
-  opt.series[0].markLine = { silent: true, symbol: "none", label: { show: false },
-    lineStyle: { color: css("--muted"), type: "dashed", width: 1 }, data: values.map(function(v){ return { xAxis: v }; }) };
+function bands(opt, ranges){
+  var c = C();
+  opt.grid.top = 48;
+  var edges = [];
+  ranges.forEach(function(r){ if(r[2]) edges.push(r); });
+  opt.series[0].markLine = {
+    silent: true, symbol: "none", animation: false,
+    lineStyle: { color: c.muted, type: "dashed", width: 1, opacity: 0.5 },
+    label: { show: false },
+    data: edges.map(function(r){ return { xAxis: r[0] }; })
+  };
+  opt.series[0].markArea = {
+    silent: true,
+    data: ranges.map(function(r){
+      return [
+        { xAxis: r[0], itemStyle: { color: r[3] }, label: { show: false } },
+        { xAxis: r[1] }
+      ];
+    })
+  };
   return opt;
 }
 chartDefs.install = function(){
@@ -526,10 +542,10 @@ chartDefs.install = function(){
       label: { show: true, position: "right", color: c.muted, fontSize: 11, formatter: function(p){ return p.value; } } },
     { name: "Share of generation", type: "bar", barWidth: 9,
       data: list.map(function(d){ return d.sw_gen < 1 ? { value: d.sw_gen, label: { formatter: "<1" } } : d.sw_gen; }),
-      itemStyle: { color: c.mid, borderRadius: [0,3,3,0] },
+      itemStyle: { color: c.neutral, borderRadius: [0,3,3,0] },
       label: { show: true, position: "right", color: c.muted, fontSize: 11, formatter: function(p){ return p.value; } } }
   ];
-  return thresholdLines(opt, [10, 30], function(v){ return (v === 10 ? "present " : "strong ") + v + "%"; });
+  return bands(opt, [[10, 30, "present", "rgba(74,59,156,.10)"], [30, 50, "strong", "rgba(74,59,156,.20)"]]);
 };
 chartDefs.build = function(){
   var c = C();
@@ -549,7 +565,7 @@ chartDefs.build = function(){
     }),
     itemStyle: { color: c.accent, borderRadius: [0,3,3,0] },
     label: { show: true, position: "right", color: c.muted, fontSize: 11 } }];
-  return thresholdLines(opt, [2, 10], function(v){ return (v === 2 ? "present " : "strong ") + v + " GW"; });
+  return bands(opt, [[2, 10, "present", "rgba(74,59,156,.10)"], [10, 4000, "strong", "rgba(74,59,156,.20)"]]);
 };
 chartDefs.dig = function(){
   var c = C();
@@ -565,7 +581,7 @@ chartDefs.dig = function(){
     data: list.map(function(d){ return d.best_rank; }),
     itemStyle: { color: c.accent, borderRadius: [3,0,0,3] },
     label: { show: true, position: "left", color: c.muted, fontSize: 11, formatter: function(p){ return "#" + p.value; } } }];
-  return thresholdLines(opt, [3, 10], function(v){ return "top " + (v === 3 ? "three" : "ten"); });
+  return bands(opt, [[3, 10, "top ten", "rgba(74,59,156,.10)"], [10, 12, "", "rgba(0,0,0,0)"]]);
 };
 chartDefs.trade = function(){
   var c = C();
@@ -581,7 +597,7 @@ chartDefs.trade = function(){
       itemStyle: { color: c.accent, borderRadius: [0,3,3,0] } },
     { name: "Imports", type: "bar", barWidth: 9,
       data: list.map(function(d){ return Math.max(trd[d.iso].batt_m || 0.01, 0.01); }),
-      itemStyle: { color: c.mid, borderRadius: [0,3,3,0] } }
+      itemStyle: { color: c.neutral, borderRadius: [0,3,3,0] } }
   ];
   return opt;
 };

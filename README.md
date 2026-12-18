@@ -2,7 +2,7 @@
 
 Interactive dashboard on ten non-Western countries and the three links of the energy transition: installing solar and wind, building the equipment, and digging and refining the minerals.
 
-Live page: https://electrifysimon.github.io/install-build-dig/
+Live page: https://electrifysimon.github.io/energy-transition-outside-the-west/
 
 - `index.html` — the dashboard (single file, data inlined)
 - `vendor/` — ECharts and the two web fonts the page loads
