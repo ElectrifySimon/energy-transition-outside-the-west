@@ -274,6 +274,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
+<noscript><p style="padding:16px;font:14px/1.4 sans-serif">Charts and country profiles are drawn in the browser and need JavaScript. Source: FSR Global Policy Paper 2026/08, fsrglobal.org.</p></noscript>
 <canvas id="contour" aria-hidden="true"></canvas>
 <div class="wash" aria-hidden="true"></div>
 
@@ -354,7 +355,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <article class="card chartcard">
       <div class="fig">Figure 1</div>
       <h3 class="figtitle">Solar and wind share of power capacity, and of generation</h3>
-      <p class="figsub">Per cent of installed capacity and of electricity generated, 2024; Kenya generation, 2023. Bands mark 10 per cent (present) and 30 per cent (strong).</p>
+      <p class="figsub">Per cent of installed capacity and of electricity generated, 2024; Kenya generation, 2023. Bands mark 10 per cent and 30 per cent on capacity, which is what the Install grade uses; generation is shown for comparison.</p>
       <div class="chart" id="chart-install" role="img" aria-label="Bar chart: solar and wind share of installed power capacity and of generation, ten countries, 2024"></div>
     </article>
     <div class="card tblwrap">
@@ -370,7 +371,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <article class="card chartcard">
       <div class="fig">Figure 2</div>
       <h3 class="figtitle">China accounts for 83 per cent of world PV module capacity</h3>
-      <p class="figsub">Estimated manufacturing capacity, GW a year, 2024, logarithmic scale. Bands mark 2 GW (present) and 10 GW (strong).</p>
+      <p class="figsub">PV module capacity only, GW a year, 2024 (Türkiye 2026), logarithmic scale. Bands mark 2 GW and 10 GW; the Build grade needs 10 GW in at least two of modules, wind turbines and battery cells, all in the table.</p>
       <div class="chart" id="chart-build" role="img" aria-label="Bar chart on a logarithmic scale: estimated PV module manufacturing capacity, GW a year, six countries, 2024"></div>
     </article>
     <div class="card tblwrap">
@@ -386,18 +387,18 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <section class="panel" id="p-dig" role="tabpanel" aria-labelledby="tab-dig" hidden>
     <article class="card chartcard">
       <div class="fig">Figure 3</div>
-      <h3 class="figtitle">Three countries hold every top-three mineral position in the sample</h3>
+      <h3 class="figtitle">China, Indonesia and Chile hold every top-three mineral rank in copper, nickel, cobalt and lithium</h3>
       <p class="figsub">Best world rank in mining or refining of copper, nickel, cobalt or lithium, 2024 to 2025. Bars run longer for higher ranks; the shaded band is the top ten, the darker band the top three.</p>
       <div class="chart" id="chart-dig" role="img" aria-label="Bar chart: best world rank in mining or refining of copper, nickel, cobalt or lithium, seven countries"></div>
     </article>
     <div class="card chartcard whatif" id="whatif">
       <div class="fig">What if</div>
-      <p class="figtitle">Two definitions the paper tests change who holds the link</p>
-      <label class="wi"><input type="checkbox" id="wiMn"><span>Add manganese to copper, nickel, cobalt and lithium</span></label>
-      <p class="wiOut" id="wiMnOut"></p>
-      <label class="wi"><input type="checkbox" id="wiMine"><span>Count mining only, not refining</span></label>
-      <p class="wiOut" id="wiMineOut"></p>
-      <p class="tblnote" style="padding-left:0">Both cases are the paper&rsquo;s own sensitivities (page 10 for manganese, page 11 for mining only).</p>
+      <p class="figtitle">Add manganese: South Africa grades strong on Dig. Count mining only: India drops to absent</p>
+      <label class="wi"><input type="checkbox" id="wiMn" aria-describedby="wiMnOut"><span>Add manganese to copper, nickel, cobalt and lithium</span></label>
+      <p class="wiOut" id="wiMnOut" aria-live="polite"></p>
+      <label class="wi"><input type="checkbox" id="wiMine" aria-describedby="wiMineOut"><span>Count mining only, not refining</span></label>
+      <p class="wiOut" id="wiMineOut" aria-live="polite"></p>
+      <p class="tblnote" style="padding-left:0">Both tests are the paper&rsquo;s own: adding manganese, and counting mining alone.</p>
     </div>
     <div class="card tblwrap">
       <table id="t-dig"><thead><tr>
@@ -411,8 +412,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <section class="panel" id="p-trade" role="tabpanel" aria-labelledby="tab-trade" hidden>
     <article class="card chartcard">
       <div class="fig">Figure 4</div>
-      <h3 class="figtitle">China exported US$61bn of batteries and US$28bn of modules in 2024</h3>
-      <p class="figsub">Exports and imports of lithium-ion batteries, US$bn, 2024, logarithmic scale</p>
+      <h3 class="figtitle">China exported US$61bn of lithium-ion batteries in 2024</h3>
+      <p class="figsub">Exports and imports of lithium-ion batteries, US$bn, 2024, logarithmic scale. PV module and wind trade is in the table below.</p>
       <div class="chart" id="chart-trade" role="img" aria-label="Bar chart on a logarithmic scale: exports and imports of lithium-ion batteries, US$ billion, ten countries, 2024"></div>
     </article>
     <div class="card tblwrap">
@@ -448,13 +449,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <footer class="foot" id="foot"></footer>
 </div>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName" hidden>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName" hidden>
   <button class="dclose" id="drawerClose" aria-label="Close">×</button>
   <div id="drawerBody"></div>
-</aside>
+</div>
 <script src="vendor/echarts.min.js"></script>
 <script>
-window.IBD={"title":"Install, Build, Dig","scope":"Ten non-Western countries measured on three links: installing solar and wind, building the equipment, and digging and refining the minerals","year":2024,"published":"2026-12-17","licence":"CC-BY 4.0","totals":{"countries":10,"population_m":3860,"gdp_bn":30003},"thresholds":{"install":{"strong":30,"present":10,"unit":"per cent of installed power capacity"},"build":{"strong_gw":10,"present_gw":2,"unit":"GW or GWh a year","rule":"Strong: 10 GW or GWh in at least two of the three products. Present: 2 GW or GWh in at least one."},"dig":{"strong":3,"present":10,"unit":"best world rank, four minerals"}},"countries":[{"name":"China","iso":"CHN","pop_m":1419,"gdp_bn":18945,"sw_cap":43,"sw_gen":18,"best_rank":1,"install":"Strong","build":"Strong","dig":"Strong","profile":"Full chain, deep","best_rank_what":"copper refining"},{"name":"India","iso":"IND","pop_m":1451,"gdp_bn":3761,"sw_cap":28,"sw_gen":11,"best_rank":7,"install":"Present","build":"Strong","dig":"Present","profile":"Full chain, thin","best_rank_what":"copper refining"},{"name":"Brazil","iso":"BRA","pop_m":212,"gdp_bn":2186,"sw_cap":35,"sw_gen":24,"best_rank":6,"install":"Strong","build":"Present","dig":"Present","profile":"Full chain, thin","best_rank_what":"lithium mining"},{"name":"Türkiye","iso":"TUR","pop_m":87,"gdp_bn":1358,"sw_cap":28,"sw_gen":18,"best_rank":11,"install":"Present","build":"Present","dig":"Absent","profile":"One missing link","best_rank_what":"cobalt mining"},{"name":"Chile","iso":"CHL","pop_m":20,"gdp_bn":330,"sw_cap":42,"sw_gen":34,"best_rank":1,"install":"Strong","build":"Absent","dig":"Strong","profile":"One missing link","best_rank_what":"copper mining"},{"name":"Indonesia","iso":"IDN","pop_m":283,"gdp_bn":1396,"sw_cap":1.1,"sw_gen":0.5,"best_rank":1,"install":"Absent","build":"Present","dig":"Strong","profile":"One missing link","gen_note":"below 1 per cent","best_rank_what":"nickel mining"},{"name":"South Africa","iso":"ZAF","pop_m":64,"gdp_bn":401,"sw_cap":20,"sw_gen":12,"best_rank":11,"install":"Present","build":"Absent","dig":"Absent","profile":"Install only","best_rank_what":"cobalt refining"},{"name":"Kenya","iso":"KEN","pop_m":56,"gdp_bn":119,"sw_cap":27,"sw_gen":20,"best_rank":null,"install":"Present","build":"Absent","dig":"Absent","profile":"Install only","gen_note":"about, 2023"},{"name":"Saudi Arabia","iso":"SAU","pop_m":34,"gdp_bn":1254,"sw_cap":6.9,"sw_gen":2,"best_rank":null,"install":"Absent","build":"Absent","dig":"Absent","profile":"Not yet"},{"name":"Nigeria","iso":"NGA","pop_m":233,"gdp_bn":252,"sw_cap":1.6,"sw_gen":0.5,"best_rank":null,"install":"Absent","build":"Absent","dig":"Absent","profile":"Not yet","cap_note":"likely understated","gen_note":"below 1 per cent"}],"manufacturing":[{"iso":"CHN","pv_low":1170,"pv_high":1170,"wind_low":98,"wind_high":98,"batt_low":2500,"batt_high":2500},{"iso":"IND","pv_low":65,"pv_high":91,"wind_low":12,"wind_high":18,"batt_low":1,"batt_high":2},{"iso":"TUR","pv_low":13,"pv_high":13,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"IDN","pv_low":5,"pv_high":7,"wind_low":null,"wind_high":null,"batt_low":10,"batt_high":10},{"iso":"BRA","pv_low":null,"pv_high":null,"wind_low":3,"wind_high":5,"batt_low":null,"batt_high":null},{"iso":"ZAF","pv_low":1.1,"pv_high":1.1,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"NGA","pv_low":0.1,"pv_high":0.3,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"SAU","pv_low":0,"pv_high":0,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"KEN","pv_low":null,"pv_high":null,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"CHL","pv_low":0,"pv_high":0,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null}],"trade":[{"iso":"CHN","pv_x":28.0,"pv_m":0.13,"wind_x":1.19,"wind_m":0.0,"batt_x":61.1,"batt_m":2.42},{"iso":"IND","pv_x":1.49,"pv_m":2.88,"wind_x":0.22,"wind_m":0.01,"batt_x":0.09,"batt_m":2.8},{"iso":"IDN","pv_x":0.56,"pv_m":0.08,"wind_x":null,"wind_m":0.0,"batt_x":0.6,"batt_m":0.42},{"iso":"TUR","pv_x":0.24,"pv_m":0.04,"wind_x":0.0,"wind_m":0.61,"batt_x":0.09,"batt_m":1.25},{"iso":"BRA","pv_x":0.0,"pv_m":2.88,"wind_x":0.0,"wind_m":0.4,"batt_x":0.01,"batt_m":0.68},{"iso":"ZAF","pv_x":0.04,"pv_m":0.34,"wind_x":0.0,"wind_m":0.49,"batt_x":0.1,"batt_m":0.44},{"iso":"SAU","pv_x":0.0,"pv_m":1.67,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.44},{"iso":"CHL","pv_x":0.0,"pv_m":0.08,"wind_x":null,"wind_m":0.34,"batt_x":0.0,"batt_m":0.08},{"iso":"KEN","pv_x":0.0,"pv_m":0.04,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.03},{"iso":"NGA","pv_x":null,"pv_m":0.09,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.04}],"minerals":[{"iso":"CHN","first":"Copper refining, about 45 per cent of world; cobalt refining, about 75 to 80 per cent; lithium refining, about 65 per cent","second":"Lithium mining; nickel refining","third":null},{"iso":"IDN","first":"Nickel mining; nickel refining, more than 40 per cent of world","second":"Cobalt mining, about 14 per cent","third":null},{"iso":"CHL","first":"Copper mining","second":"Lithium refining, more than 25 per cent","third":"Lithium mining; copper refining, about 6.5 per cent"}],"profiles":[{"name":"Full chain, deep","countries":["China"],"missing":"None","route":"Keep supply chains open and invest in partners' missing links, as its firms already do. Other countries' plans need to assume Chinese cost levels.","partners":"All"},{"name":"Full chain, thin","countries":["India","Brazil"],"missing":"India: Dig. Brazil: Build","route":"India: secure minerals through long-term offtake and equity partnerships. Brazil: use its installed base, wind industry and minerals to anchor battery and module plants.","partners":"India with Chile and Indonesia; Brazil with India and Chile"},{"name":"One missing link","countries":["Türkiye","Chile","Indonesia"],"missing":"Türkiye: Dig. Chile: Build. Indonesia: Install","route":"Türkiye: mineral supply partnerships. Chile: move from refining into battery materials and components. Indonesia: deploy solar and wind at home and upgrade the grid.","partners":"With each other, and with India or Brazil"},{"name":"Install only","countries":["South Africa","Kenya"],"missing":"Build and Dig","route":"Integrate what is built: grids and storage. Use local assembly of electric two-wheelers as a first step into manufacturing. South Africa: build on manganese and platinum-group metals.","partners":"India for two-wheeler supply chains"},{"name":"Not yet","countries":["Saudi Arabia","Nigeria"],"missing":"All three","route":"Saudi Arabia: scale deployment and domestic manufacturing with its own capital. Nigeria: start with access, through distributed solar and mini-grids.","partners":null}],"source":{"publisher":"FSR Global","title":"Install, Build, Dig: how ten non-Western countries are making the energy transition, and the links each of them is missing","series":"Policy Paper 2026/08","date":"December 2026","authors":"Jean-Michel Glachant and Swetha Ravi Kumar, with Ramakrishnan Atreya","url":"https://fsrglobal.org/install-build-dig-the-energy-transition-outside-the-west/"},"counts":{"renewables_outgrew_fossil":9,"active_on_one_link":8},"data_years":"2013 to 2025; headline year 2024","scope_short":"Ten countries, three links: install, build, dig"};
+window.IBD={"title":"Install, Build, Dig","scope":"Ten countries outside the West, 3.9 billion people. Only China grades strong on all three links; the other nine each have at least one link missing or thin.","year":2024,"published":"2026-12-17","licence":"CC-BY 4.0","totals":{"countries":10,"population_m":3860,"gdp_bn":30003},"thresholds":{"install":{"strong":30,"present":10,"unit":"per cent of installed power capacity"},"build":{"strong_gw":10,"present_gw":2,"unit":"GW or GWh a year","rule":"Strong: 10 GW or GWh in at least two of the three products. Present: 2 GW or GWh in at least one."},"dig":{"strong":3,"present":10,"unit":"best world rank, four minerals"}},"countries":[{"name":"China","iso":"CHN","pop_m":1419,"gdp_bn":18945,"sw_cap":43,"sw_gen":18,"best_rank":1,"install":"Strong","build":"Strong","dig":"Strong","profile":"Full chain, deep","best_rank_what":"copper refining"},{"name":"India","iso":"IND","pop_m":1451,"gdp_bn":3761,"sw_cap":28,"sw_gen":11,"best_rank":7,"install":"Present","build":"Strong","dig":"Present","profile":"Full chain, thin","best_rank_what":"copper refining"},{"name":"Brazil","iso":"BRA","pop_m":212,"gdp_bn":2186,"sw_cap":35,"sw_gen":24,"best_rank":6,"install":"Strong","build":"Present","dig":"Present","profile":"Full chain, thin","best_rank_what":"lithium mining"},{"name":"Türkiye","iso":"TUR","pop_m":87,"gdp_bn":1358,"sw_cap":28,"sw_gen":18,"best_rank":11,"install":"Present","build":"Present","dig":"Absent","profile":"One missing link","best_rank_what":"cobalt mining"},{"name":"Chile","iso":"CHL","pop_m":20,"gdp_bn":330,"sw_cap":42,"sw_gen":34,"best_rank":1,"install":"Strong","build":"Absent","dig":"Strong","profile":"One missing link","best_rank_what":"copper mining"},{"name":"Indonesia","iso":"IDN","pop_m":283,"gdp_bn":1396,"sw_cap":1.1,"sw_gen":0.5,"best_rank":1,"install":"Absent","build":"Present","dig":"Strong","profile":"One missing link","gen_note":"below 1 per cent","best_rank_what":"nickel mining"},{"name":"South Africa","iso":"ZAF","pop_m":64,"gdp_bn":401,"sw_cap":20,"sw_gen":12,"best_rank":11,"install":"Present","build":"Absent","dig":"Absent","profile":"Install only","best_rank_what":"cobalt refining"},{"name":"Kenya","iso":"KEN","pop_m":56,"gdp_bn":119,"sw_cap":27,"sw_gen":20,"best_rank":null,"install":"Present","build":"Absent","dig":"Absent","profile":"Install only","gen_note":"about, 2023"},{"name":"Saudi Arabia","iso":"SAU","pop_m":34,"gdp_bn":1254,"sw_cap":6.9,"sw_gen":2,"best_rank":null,"install":"Absent","build":"Absent","dig":"Absent","profile":"Not yet"},{"name":"Nigeria","iso":"NGA","pop_m":233,"gdp_bn":252,"sw_cap":1.6,"sw_gen":0.5,"best_rank":null,"install":"Absent","build":"Absent","dig":"Absent","profile":"Not yet","cap_note":"likely understated","gen_note":"below 1 per cent"}],"manufacturing":[{"iso":"CHN","pv_low":1170,"pv_high":1170,"wind_low":98,"wind_high":98,"batt_low":2500,"batt_high":2500},{"iso":"IND","pv_low":65,"pv_high":91,"wind_low":12,"wind_high":18,"batt_low":1,"batt_high":2},{"iso":"TUR","pv_low":13,"pv_high":13,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"IDN","pv_low":5,"pv_high":7,"wind_low":null,"wind_high":null,"batt_low":10,"batt_high":10},{"iso":"BRA","pv_low":null,"pv_high":null,"wind_low":3,"wind_high":5,"batt_low":null,"batt_high":null},{"iso":"ZAF","pv_low":1.1,"pv_high":1.1,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"NGA","pv_low":0.1,"pv_high":0.3,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"SAU","pv_low":0,"pv_high":0,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"KEN","pv_low":null,"pv_high":null,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null},{"iso":"CHL","pv_low":0,"pv_high":0,"wind_low":null,"wind_high":null,"batt_low":null,"batt_high":null}],"trade":[{"iso":"CHN","pv_x":28.0,"pv_m":0.13,"wind_x":1.19,"wind_m":0.0,"batt_x":61.1,"batt_m":2.42},{"iso":"IND","pv_x":1.49,"pv_m":2.88,"wind_x":0.22,"wind_m":0.01,"batt_x":0.09,"batt_m":2.8},{"iso":"IDN","pv_x":0.56,"pv_m":0.08,"wind_x":null,"wind_m":0.0,"batt_x":0.6,"batt_m":0.42},{"iso":"TUR","pv_x":0.24,"pv_m":0.04,"wind_x":0.0,"wind_m":0.61,"batt_x":0.09,"batt_m":1.25},{"iso":"BRA","pv_x":0.0,"pv_m":2.88,"wind_x":0.0,"wind_m":0.4,"batt_x":0.01,"batt_m":0.68},{"iso":"ZAF","pv_x":0.04,"pv_m":0.34,"wind_x":0.0,"wind_m":0.49,"batt_x":0.1,"batt_m":0.44},{"iso":"SAU","pv_x":0.0,"pv_m":1.67,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.44},{"iso":"CHL","pv_x":0.0,"pv_m":0.08,"wind_x":null,"wind_m":0.34,"batt_x":0.0,"batt_m":0.08},{"iso":"KEN","pv_x":0.0,"pv_m":0.04,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.03},{"iso":"NGA","pv_x":null,"pv_m":0.09,"wind_x":null,"wind_m":0.0,"batt_x":0.0,"batt_m":0.04}],"minerals":[{"iso":"CHN","first":"Copper refining, about 45 per cent of world; cobalt refining, about 75 to 80 per cent; lithium refining, about 65 per cent","second":"Lithium mining; nickel refining","third":null},{"iso":"IDN","first":"Nickel mining; nickel refining, more than 40 per cent of world","second":"Cobalt mining, about 14 per cent","third":null},{"iso":"CHL","first":"Copper mining","second":"Lithium refining, more than 25 per cent","third":"Lithium mining; copper refining, about 6.5 per cent"}],"profiles":[{"name":"Full chain, deep","countries":["China"],"missing":"None","route":"Keep supply chains open and invest in partners' missing links, as its firms already do. Other countries' plans need to assume Chinese cost levels.","partners":"All"},{"name":"Full chain, thin","countries":["India","Brazil"],"missing":"India: Dig. Brazil: Build","route":"India: secure minerals through long-term offtake and equity partnerships. Brazil: use its installed base, wind industry and minerals to anchor battery and module plants.","partners":"India with Chile and Indonesia; Brazil with India and Chile"},{"name":"One missing link","countries":["Türkiye","Chile","Indonesia"],"missing":"Türkiye: Dig. Chile: Build. Indonesia: Install","route":"Türkiye: mineral supply partnerships. Chile: move from refining into battery materials and components. Indonesia: deploy solar and wind at home and upgrade the grid.","partners":"With each other, and with India or Brazil"},{"name":"Install only","countries":["South Africa","Kenya"],"missing":"Build and Dig","route":"Integrate what is built: grids and storage. Use local assembly of electric two-wheelers as a first step into manufacturing. South Africa: build on manganese and platinum-group metals.","partners":"India for two-wheeler supply chains"},{"name":"Not yet","countries":["Saudi Arabia","Nigeria"],"missing":"All three","route":"Saudi Arabia: scale deployment and domestic manufacturing with its own capital. Nigeria: start with access, through distributed solar and mini-grids.","partners":null}],"source":{"publisher":"FSR Global","title":"Install, Build, Dig: how ten non-Western countries are making the energy transition, and the links each of them is missing","series":"Policy Paper 2026/08","date":"December 2026","authors":"Jean-Michel Glachant and Swetha Ravi Kumar, with Ramakrishnan Atreya","url":"https://fsrglobal.org/install-build-dig-the-energy-transition-outside-the-west/"},"counts":{"renewables_outgrew_fossil":9,"active_on_one_link":8},"data_years":"2013 to 2025; headline year 2024","scope_short":"Only China grades strong on all three links; the other nine have at least one gap."};
 </script>
 <script>
 (function(){
@@ -485,19 +486,19 @@ window.addEventListener("resize", setScope);
 /* ---------- highlights ---------- */
 var hl = document.getElementById("highlights");
 var HLS = [
-  { n:"9 of 10", t:"Non-hydro renewables grew faster than fossil fuels", x:"2013 to 2024", act:"tab:install", link:"install", go:"See the install data" },
-  { n:"2% \u2192 42%", t:"Chile's solar and wind share of power capacity", x:"2013 to 2024", act:"country:CHL", link:"install", go:"Open Chile" },
-  { n:"1 of 10", t:"Countries strong on all three links, at scale", x:"China", act:"country:CHN", link:null, go:"Open China" },
-  { n:"5", t:"Transition profiles, from full chain to not yet", x:"Ten countries", act:"scroll:chain", link:null, go:"See the chain" },
+  { n:"9 of 10", t:"Solar and wind grew faster than fossil fuels", x:"2013 to 2024, though fossil still added more in absolute terms in six of nine", act:"tab:install", link:"install", go:"See the install data" },
+  { n:"1.7% \u2192 42%", t:"Chile's solar and wind share of power capacity", x:"2013 to 2024", act:"country:CHL", link:"install", go:"Open Chile" },
+  { n:"1 of 10", t:"The only country strong on all three links", x:"China", act:"country:CHN", link:null, go:"Open China" },
+  { n:"7 of 10", t:"Countries missing at least one link entirely", x:"Five profiles across the ten", act:"scroll:chain", link:null, go:"See the chain" },
   { n:"7", t:"Top-three world mineral positions held by Chile and Indonesia", x:"Copper, nickel, cobalt, lithium", act:"tab:dig", link:"dig", go:"See the mineral ranks" }
 ];
 HLS.forEach(function(h){
   var b = el("button",{class:"hl", type:"button", "data-act":h.act, "data-link":h.link||""});
   b.innerHTML = '<span class="hn">'+h.n+'</span><span class="ht">'+h.t+'</span><span class="hx">'+h.x+'</span><span class="go">'+h.go+' \u2192</span>';
   b.addEventListener("click", function(){
-    if(h.act.indexOf("tab:")===0){ var t=h.act.slice(4); showTab(t); document.getElementById("p-"+t).scrollIntoView({behavior:"smooth",block:"start"}); }
+    if(h.act.indexOf("tab:")===0){ var t=h.act.slice(4); showTab(t); document.getElementById("p-"+t).scrollIntoView({behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"start"}); }
     else if(h.act.indexOf("country:")===0) openCountry(h.act.slice(8));
-    else if(h.act==="scroll:chain") document.getElementById("hProfiles").scrollIntoView({behavior:"smooth",block:"start"});
+    else if(h.act==="scroll:chain") document.getElementById("hProfiles").scrollIntoView({behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"start"});
   });
   hl.appendChild(b);
 });
@@ -598,7 +599,10 @@ fillTable("#t-profiles", D.profiles.map(function(p){
   var items = annexRows();
   var state = {col:null, dir:1};
   ths.forEach(function(th, i){
-    th.style.cursor = "pointer";
+    th.style.cursor = "pointer"; th.tabIndex = 0;
+    th.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); th.click(); }
+    });
     th.addEventListener("click", function(){
       state.dir = state.col === i ? -state.dir : 1;
       state.col = i;
@@ -608,7 +612,7 @@ fillTable("#t-profiles", D.profiles.map(function(p){
         return String(av).localeCompare(String(bv))*state.dir;
       });
       var tb = table.querySelector("tbody");
-      tb.innerHTML = sorted.map(function(r){ return r.html; }).join("");
+      tb.innerHTML = sorted.map(function(r){ return "<tr>"+r.html+"</tr>"; }).join("");
       ths.forEach(function(h){ h.removeAttribute("aria-sort"); });
       th.setAttribute("aria-sort", state.dir === 1 ? "ascending" : "descending");
       var tmp = document.createElement("tbody");
@@ -637,7 +641,7 @@ function showTab(name){
     if(p) p.hidden = !on;
   });
   var panel = document.getElementById("p-"+name);
-  if(panel && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({behavior:"smooth", block:"start"});
+  if(panel && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth", block:"start"});
   if(chartDefs[name]) draw(name);
   if(charts[name]) charts[name].resize();
 }
@@ -878,12 +882,15 @@ document.querySelectorAll("#map .mcs, #map .mb").forEach(function(n){
 });
 
 /* ---------- scrollable table regions ---------- */
-document.querySelectorAll(".tblwrap").forEach(function(w){
-  var t=w.querySelector("table");
-  if(!t) return;
-  w.tabIndex=0; w.setAttribute("role","region");
-  w.setAttribute("aria-label", (t.id||"data")+" table, scroll sideways if needed");
-});
+function syncScrollRegions(){
+  document.querySelectorAll(".tblwrap, .mapwrap").forEach(function(w){
+    var need = w.scrollWidth > w.clientWidth + 1;
+    if(need){ w.tabIndex=0; w.setAttribute("role","region"); w.setAttribute("aria-label","Scrolls sideways"); }
+    else { w.removeAttribute("tabindex"); w.removeAttribute("role"); w.removeAttribute("aria-label"); }
+  });
+}
+syncScrollRegions();
+window.addEventListener("resize", syncScrollRegions);
 
 /* ---------- country drawer ---------- */
 var drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim"), dBody=document.getElementById("drawerBody");
@@ -905,6 +912,8 @@ function evBuild(c){
   return bits.join(", ");
 }
 function evDig(c){
+  if(c.iso==="ZAF" && c.dig==="Strong") return "Manganese: about 38 per cent of world output, the largest producer, 2025";
+  if(c.iso==="IND" && c.dig==="Absent") return "No top-ten position in mining; #7 in copper refining";
   if(!c.best_rank) return "No top-ten world position";
   var m=mins[c.iso]||{};
   var bits=["#"+c.best_rank+" in the world for "+(c.best_rank_what || "a mineral rank")];
@@ -933,14 +942,15 @@ function openCountry(iso){
   html+='<div class="dmiss">';
   if(!absent.length){
     if(c.install==="Strong" && c.build==="Strong" && c.dig==="Strong"){
-      html+='<h4>Missing link</h4><p>No gap: strong on all three links at scale.</p>';
+      html+='<h4>Missing link</h4><p>No gap: strong on all three links.</p>';
     } else {
       var pres=links.filter(function(L){ return c[L[0]]==="Present"; }).map(function(L){ return L[1]; });
-      html+='<h4>Not yet strong</h4><p>'+pres.join(" and ")+' present, not yet strong.</p>';
+      html+='<h4>Thin link</h4><p>'+pres.join(" and ")+' present, not yet strong.</p>';
     }
   } else {
     var labels=absent.map(function(L){ return L[1]; });
-    html+='<h4>Missing link'+(absent.length>1?'s':'')+'</h4><p>'+c.name+' misses '+labels.join(" and ")+'.</p>';
+    var lab=labels.length>2?labels.slice(0,-1).join(", ")+" and "+labels[labels.length-1]:labels.join(" and ");
+    html+='<h4>Missing link'+(absent.length>1?'s':'')+'</h4><p>'+c.name+' misses '+lab+'.</p>';
     absent.forEach(function(missing){
       var label=missing[1];
       var strong=D.countries.filter(function(o){ return o.iso!==c.iso && o[missing[0]]==="Strong"; });
@@ -960,15 +970,16 @@ function openCountry(iso){
   document.getElementById("drawerClose").focus();
   var lens=document.getElementById("drawerLens");
   lens.addEventListener("click", function(e){
-    e.preventDefault(); closeDrawer();
+    e.preventDefault(); closeDrawer(true);
     var t=absent.length?absent[0][0]:"install"; showTab(t);
-    document.getElementById("p-"+t).scrollIntoView({behavior:"smooth",block:"start"});
+    document.getElementById("p-"+t).scrollIntoView({behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"start"});
+    var tb=document.querySelector('[role=tab][data-tab="'+t+'"]'); if(tb) tb.focus({preventScroll:true});
   });
 }
-function closeDrawer(){
+function closeDrawer(skipRestore){
   drawer.hidden=true; scrim.hidden=true; document.body.style.overflow="";
   if(wrapEl) wrapEl.inert=false;
-  if(lastFocus && lastFocus.focus) lastFocus.focus();
+  if(!skipRestore && lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function drawerFocusables(){
   return Array.prototype.filter.call(drawer.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])'), function(n){
@@ -992,18 +1003,23 @@ document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !drawer
       mnOut=document.getElementById("wiMnOut"), mineOut=document.getElementById("wiMineOut");
   if(!mn || !mine) return;
   var sa=byIso.ZAF, ind=byIso.IND;
-  function paint(iso, link, g){
+  var baseProfile={ZAF:"Install only", IND:"Full chain, thin"};
+  function paint(iso, link, g, profile){
     var tr=document.querySelector('#matrix tr[data-iso="'+iso+'"]');
     if(tr && tr.cells[3]) tr.cells[3].innerHTML=gradeCell(g, link);
+    if(tr && tr.cells[4]) tr.cells[4].textContent=profile;
     var name=byIso[iso].name;
     Array.prototype.forEach.call(document.querySelectorAll("#t-annex tbody tr"), function(r){
-      if(r.cells[0] && r.cells[0].textContent.trim().indexOf(name)===0 && r.cells[8]) r.cells[8].innerHTML=gradeCell(g, link);
+      if(r.cells[0] && r.cells[0].textContent.trim().indexOf(name)===0){ if(r.cells[8]) r.cells[8].innerHTML=gradeCell(g, link); if(r.cells[9]) r.cells[9].textContent=profile; }
     });
+    var pip=document.querySelector('#map .mb[data-iso="'+iso+'"] .pip.l-dig');
+    if(pip){ pip.setAttribute("class","pip l-dig "+(g==="Strong"?"strong":"absent")); }
   }
   function sync(){
     sa.dig = mn.checked ? "Strong" : "Absent";
     ind.dig = mine.checked ? "Absent" : "Present";
-    paint("ZAF","dig",sa.dig); paint("IND","dig",ind.dig);
+    paint("ZAF","dig",sa.dig, mn.checked?"One missing link":baseProfile.ZAF);
+    paint("IND","dig",ind.dig, mine.checked?"One missing link":baseProfile.IND);
     mnOut.textContent = mn.checked
       ? "South Africa: Strong. It is the world\u2019s largest manganese producer, about 38 per cent of world output in 2025, and would join the one-missing-link group with Chile."
       : "Baseline: South Africa is absent on Dig. It ranks eleventh in cobalt refining.";
