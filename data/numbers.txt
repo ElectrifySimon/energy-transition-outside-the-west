@@ -1,5 +1,0 @@
-61 # trade.CHN.batt_x 61.1 rounded
-28 # trade.CHN.pv_x 28.0
-30.0 # gdp_bn 30003 / 1000
-3.86 # population_m 3860 / 1000
-83 # paper p8, China module capacity share of world
