@@ -438,5 +438,6 @@
     "renewables_outgrew_fossil": 9,
     "active_on_one_link": 8
   },
-  "data_years": "2013 to 2025; headline year 2024"
+  "data_years": "2013 to 2025; headline year 2024",
+  "scope_short": "Ten countries, three links: install, build, dig"
 }
