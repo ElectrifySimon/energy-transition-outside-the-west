@@ -135,3 +135,39 @@ value,label,source
 0.04,NGA batt_m,Exhibit 4
 83,China share of world PV module capacity,paper p8
 38,South Africa share of world manganese output,paper p10
+1800,Chile copper reserves share of world,paper p9
+2500,Chile lithium reserves share of world,paper p9
+4000,Indonesia nickel reserves share of world,paper p9
+800,Chile MW per million people,paper p6
+1000,China MW per million people,paper p6
+100,India MW per million people,paper p6
+8400,China fossil TWh change 2013-2024,paper p5
+4600,China non-hydro renewables TWh change 2013-2024,paper p5
+3500,India fossil TWh change 2013-2024,paper p5
+500,India non-hydro renewables TWh change 2013-2024,paper p5
+94,Indonesia median solar cost of capital 2024 per cent,paper p14
+114,India clean-technology manufacturing investment US$bn 2025,paper p9
+2300,India electric vehicles registered 2025 thousands,paper p8
+1300,India electric two-wheelers sold 2025 thousands,paper p13
+16500,China new-energy vehicles sold 2025 thousands,paper p8
+461,Chinese clean-technology manufacturing projects abroad,p12
+227,Chinese overseas clean-tech pledges US$bn,p12
+173,Chinese overseas clean-tech stricter count US$bn,p12
+85,Chinese completed overseas clean-tech US$bn,p12
+120,Africa solar installed 2025 tenths of GW,p7
+62,IEA Africa solar 2025 tenths of GW,p7
+46,IRENA Africa solar 2025 tenths of GW,p7
+17,Nigeria Chinese panel imports GW,p7
+20,Plants cost premium India over China per cent,p9
+7.6,2013 China solar and wind share,paper p6
+6.2,Africa solar installed 2025 IEA estimate GW,p7
+4.6,Africa solar installed 2025 IRENA estimate GW,p7
+11.4,India clean-technology manufacturing investment US$bn 2025,p9
+16.5,China new-energy vehicle sales 2025 million,p8
+2.3,India electric vehicle registrations 2025 million,p8
+1.3,India electric two-wheelers sold 2025 million,p13
+9.4,Indonesia median solar cost of capital 2024 per cent,p14
+6.5,Advanced economies solar cost of capital upper per cent,p14
+25,Chile lithium reserves share per cent,p9
+80,Share of Chinese clean-tech projects announced since 2022 per cent,p12
+90,Share of Chinese firms manufacturing investment since 2021 in China per cent,p12
