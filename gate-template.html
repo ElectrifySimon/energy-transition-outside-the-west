@@ -14,31 +14,29 @@
         <meta http-equiv="pragma" content="no-cache" />
 
         <style>
-            @font-face{font-family:"Inter";src:url(vendor/fonts/inter-var.woff2) format("woff2");
-              font-weight:100 900;font-style:normal;font-display:swap}
-            @font-face{font-family:"Montserrat";src:url(vendor/fonts/montserrat-var.woff2) format("woff2");
-              font-weight:100 900;font-style:normal;font-display:swap}
+            @font-face{font-family:"Instrument Sans";src:url(vendor/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+            @font-face{font-family:"Bricolage Grotesque";src:url(vendor/fonts/bricolage-grotesque.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 
             :root{
-              color-scheme:light;
-              --bg:#f5f5f2; --surface:#ffffff; --surface2:#efefea; --line:#e3e3dd;
-              --ink:#12171c; --muted:#5b666d; --accent:#0073AB; --accent-fill:#0073AB;
-              --accent-ink:#ffffff; --bad:#b3261e;
-              --wash:radial-gradient(1200px 520px at 50% -14%, rgba(0,115,171,.10), transparent 68%);
-              --card-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 6px rgba(16,24,32,.06), 0 24px 56px rgba(16,24,32,.10);
-              --field:#ffffff; --field-line:#d7d7cf; --cb-line:#8e9a94;
-            }
-            :root[data-theme="light"]{
-              color-scheme:dark;
-              --bg:#0c1015; --surface:#131a21; --surface2:#182129; --line:#222c36;
-              --ink:#eef2f5; --muted:#95a2ac; --accent:#4EA8D8; --accent-fill:#4EA8D8;
-              --accent-ink:#04121a; --bad:#ff9a8f;
-              --wash:radial-gradient(1200px 520px at 50% -14%, rgba(78,168,216,.12), transparent 68%);
-              --card-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 1px 3px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.55);
-              --field:#0b1116; --field-line:#26313b; --cb-line:#4a5a60;
-            }
-
-            *{box-sizing:border-box}
+  color-scheme:light;
+  --bg:#f7f6f3; --surface:#ffffff; --surface2:#efeee9; --line:#dcdad3;
+  --ink:#15151c; --muted:#5c5c6b; --accent:#4a3b9c; --accent-fill:#4a3b9c;
+  --accent-ink:#f7f6ff; --bad:#b3261e;
+  --wash:radial-gradient(1200px 520px at 50% -14%, rgba(74,59,156,.10), transparent 68%);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 6px rgba(20,18,40,.06), 0 24px 56px rgba(20,18,40,.10);
+  --field:#ffffff; --field-line:#d7d6cf; --cb-line:#8e8c9a;
+}
+@media (prefers-color-scheme: dark){
+ :root{ color-scheme:dark;
+  --bg:#100f17; --surface:#181725; --surface2:#211f33; --line:#35324c;
+  --ink:#efedf8; --muted:#a09eb8; --accent:#a394ff; --accent-fill:#7d6ce6;
+  --accent-ink:#0e0c19; --bad:#ff9a8f;
+  --wash:radial-gradient(1200px 520px at 50% -14%, rgba(163,148,255,.12), transparent 68%);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 1px 3px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.55);
+  --field:#0f0e18; --field-line:#3a3850; --cb-line:#5a5870;
+ }
+}
+*{box-sizing:border-box}
             html,body{height:100%;margin:0}
             html{background:var(--bg)}
             body{
@@ -46,7 +44,7 @@
               background-color:var(--bg); background-image:var(--wash);
               background-repeat:no-repeat; background-attachment:fixed;
               color:var(--ink);
-              font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+              font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
               font-size:16px; line-height:1.5;
               -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
               display:flex; align-items:center; justify-content:center;
@@ -76,12 +74,12 @@
               flex:0 0 auto; width:42px; height:42px; border-radius:12px; padding:0 2px;
               background:var(--accent); color:var(--accent-ink);
               display:grid; place-items:center;
-              font-family:"Montserrat","Inter",sans-serif;
+              font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;
               font-size:15px; font-weight:700; letter-spacing:.02em;
               box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
             }
-            .gate-title{
-              margin:0; font-family:"Montserrat","Inter",sans-serif;
+            .gate-title{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;
+              margin:0; font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;
               font-size:27px; line-height:1.15; font-weight:600; letter-spacing:-.02em;
             }
             .gate-lede{margin:0 0 26px; font-size:15px; line-height:1.5; color:var(--muted)}
@@ -171,7 +169,7 @@
               .gate{max-width:100%}
               .gate-card{padding:30px 22px 24px; border-radius:16px}
               .mark{width:38px; height:38px; border-radius:11px; font-size:14px}
-              .gate-title{font-size:23px}
+              .gate-title{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;font-size:23px}
               .gate-lede{font-size:14.5px; margin-bottom:22px}
             }
             @media (max-height:620px){
@@ -191,13 +189,13 @@
         <div id="staticrypt_content" class="hidden gate">
             <main class="gate-card" id="gate-card">
                 <div class="lockup">
-                    <span class="mark" aria-hidden="true">OSW</span>
+                    <span class="mark" aria-hidden="true">IBD</span>
                     <h1 class="gate-title">/*[|template_title|]*/0</h1>
                 </div>
                 <p class="gate-lede">/*[|template_instructions|]*/0</p>
 
                 <form id="staticrypt-form" class="staticrypt-form" action="#" method="post" novalidate>
-                    <label class="field-label" for="staticrypt-password">Passphrase</label>
+                    <label class="field-label" for="staticrypt-password">Passcode</label>
                     <div class="staticrypt-password-container">
                         <input
                             id="staticrypt-password"
@@ -210,7 +208,7 @@
                             spellcheck="false"
                             autofocus
                         />
-                        <button type="button" class="reveal" id="reveal" aria-label="Show passphrase" aria-pressed="false">
+                        <button type="button" class="reveal" id="reveal" aria-label="Show passcode" aria-pressed="false">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/>
