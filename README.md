@@ -1,4 +1,4 @@
-# One Strong Chain in Ten
+# Clean Energy Supply Chains in Ten Countries
 
 Interactive dashboard on ten non-Western countries and the three links of the energy transition: installing solar and wind, building the equipment, and digging and refining the minerals.
 

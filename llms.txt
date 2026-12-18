@@ -1,4 +1,4 @@
-# One Strong Chain in Ten
+# Clean Energy Supply Chains in Ten Countries
 
 > Interactive dashboard: ten non-Western countries measured on three links of the energy transition — installing solar and wind, building the equipment, and digging and refining the minerals. Each country is scored Strong, Present or Absent on each link, with the link it is missing.
 
