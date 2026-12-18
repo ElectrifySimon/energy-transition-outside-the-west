@@ -102,6 +102,7 @@ tbody tr{position:relative;transition:background 130ms cubic-bezier(.16,1,.3,1)}
 tbody tr:hover{background:var(--surface2)}
 tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
 tbody tr:last-child td{border-bottom:none}
+tfoot td{border-bottom:none;border-top:1px solid var(--line);font-weight:600}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .cname{font-weight:500}
 .gtext{color:var(--muted);font-size:12.5px}
@@ -296,7 +297,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         <th scope="col" class="num">GDP (US$ bn)</th><th scope="col" class="num">Solar and wind, capacity (%)</th>
         <th scope="col" class="num">Solar and wind, generation (%)</th><th scope="col" class="num">Best world rank</th>
         <th scope="col">Install</th><th scope="col">Build</th><th scope="col">Dig</th><th scope="col">Profile</th>
-      </tr></thead><tbody></tbody></table>
+      </tr></thead><tbody></tbody><tfoot></tfoot></table>
     </div>
     <div class="card tblwrap" style="margin-top:16px">
       <table id="t-profiles"><thead><tr>
@@ -425,6 +426,12 @@ function annexRows(){
 }
 var annexHtml = annexRows().map(function(r){ return r.html; });
 fillTable("#t-annex", annexHtml);
+(function(){
+  var tf = document.querySelector("#t-annex tfoot");
+  tf.innerHTML = '<tr><td class="cname">Total</td><td class="num">'+fmt(D.totals.population_m)+'</td><td class="num">'+
+    fmt(D.totals.gdp_bn)+'</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>'+
+    '<td colspan="4" class="gtext">'+D.counts.active_on_one_link+' of '+D.totals.countries+' active on at least one link</td></tr>';
+})();
 
 fillTable("#t-profiles", D.profiles.map(function(p){
   return '<td class="cname">'+p.name+'</td><td>'+p.countries.join(", ")+'</td><td class="gtext">'+p.missing+'</td><td>'+p.route+'</td>';
