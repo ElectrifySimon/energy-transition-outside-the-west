@@ -1,0 +1,493 @@
+{
+  "title": "Install, Build, Dig",
+  "scope": "Ten countries outside the West, 3.86 billion people and three links. Only China is strong on all three; each missing link corresponds to a strength held by another country.",
+  "year": 2024,
+  "published": "2026-12-17",
+  "licence": "CC-BY 4.0",
+  "totals": {
+    "countries": 10,
+    "population_m": 3860,
+    "gdp_bn": 30003
+  },
+  "thresholds": {
+    "install": {
+      "strong": 30,
+      "present": 10,
+      "unit": "per cent of installed power capacity"
+    },
+    "build": {
+      "strong_gw": 10,
+      "present_gw": 2,
+      "unit": "GW or GWh a year",
+      "rule": "Strong: 10 GW or GWh in at least two of the three products. Present: 2 GW or GWh in at least one."
+    },
+    "dig": {
+      "strong": 3,
+      "present": 10,
+      "unit": "best world rank, four minerals"
+    }
+  },
+  "countries": [
+    {
+      "name": "China",
+      "iso": "CHN",
+      "pop_m": 1419,
+      "gdp_bn": 18945,
+      "sw_cap": 43,
+      "sw_gen": 18,
+      "best_rank": 1,
+      "install": "Strong",
+      "build": "Strong",
+      "dig": "Strong",
+      "profile": "Full chain, deep",
+      "best_rank_what": "copper refining"
+    },
+    {
+      "name": "India",
+      "iso": "IND",
+      "pop_m": 1451,
+      "gdp_bn": 3761,
+      "sw_cap": 28,
+      "sw_gen": 11,
+      "best_rank": 7,
+      "install": "Present",
+      "build": "Strong",
+      "dig": "Present",
+      "profile": "Full chain, thin",
+      "best_rank_what": "copper refining"
+    },
+    {
+      "name": "Brazil",
+      "iso": "BRA",
+      "pop_m": 212,
+      "gdp_bn": 2186,
+      "sw_cap": 35,
+      "sw_gen": 24,
+      "best_rank": 6,
+      "install": "Strong",
+      "build": "Present",
+      "dig": "Present",
+      "profile": "Full chain, thin",
+      "best_rank_what": "lithium mining"
+    },
+    {
+      "name": "Türkiye",
+      "iso": "TUR",
+      "pop_m": 87,
+      "gdp_bn": 1358,
+      "sw_cap": 28,
+      "sw_gen": 18,
+      "best_rank": 11,
+      "install": "Present",
+      "build": "Present",
+      "dig": "Absent",
+      "profile": "One missing link",
+      "best_rank_what": "cobalt mining"
+    },
+    {
+      "name": "Chile",
+      "iso": "CHL",
+      "pop_m": 20,
+      "gdp_bn": 330,
+      "sw_cap": 42,
+      "sw_gen": 34,
+      "best_rank": 1,
+      "install": "Strong",
+      "build": "Absent",
+      "dig": "Strong",
+      "profile": "One missing link",
+      "best_rank_what": "copper mining"
+    },
+    {
+      "name": "Indonesia",
+      "iso": "IDN",
+      "pop_m": 283,
+      "gdp_bn": 1396,
+      "sw_cap": 1.1,
+      "sw_gen": 0.5,
+      "best_rank": 1,
+      "install": "Absent",
+      "build": "Present",
+      "dig": "Strong",
+      "profile": "One missing link",
+      "gen_note": "below 1 per cent",
+      "best_rank_what": "nickel mining"
+    },
+    {
+      "name": "South Africa",
+      "iso": "ZAF",
+      "pop_m": 64,
+      "gdp_bn": 401,
+      "sw_cap": 20,
+      "sw_gen": 12,
+      "best_rank": 11,
+      "install": "Present",
+      "build": "Absent",
+      "dig": "Absent",
+      "profile": "Install only",
+      "best_rank_what": "cobalt refining"
+    },
+    {
+      "name": "Kenya",
+      "iso": "KEN",
+      "pop_m": 56,
+      "gdp_bn": 119,
+      "sw_cap": 27,
+      "sw_gen": 20,
+      "best_rank": null,
+      "install": "Present",
+      "build": "Absent",
+      "dig": "Absent",
+      "profile": "Install only",
+      "gen_note": "about, 2023"
+    },
+    {
+      "name": "Saudi Arabia",
+      "iso": "SAU",
+      "pop_m": 34,
+      "gdp_bn": 1254,
+      "sw_cap": 6.9,
+      "sw_gen": 2,
+      "best_rank": null,
+      "install": "Absent",
+      "build": "Absent",
+      "dig": "Absent",
+      "profile": "Not yet"
+    },
+    {
+      "name": "Nigeria",
+      "iso": "NGA",
+      "pop_m": 233,
+      "gdp_bn": 252,
+      "sw_cap": 1.6,
+      "sw_gen": 0.5,
+      "best_rank": null,
+      "install": "Absent",
+      "build": "Absent",
+      "dig": "Absent",
+      "profile": "Not yet",
+      "cap_note": "likely understated",
+      "gen_note": "below 1 per cent"
+    }
+  ],
+  "manufacturing": [
+    {
+      "iso": "CHN",
+      "pv_low": 1170,
+      "pv_high": 1170,
+      "wind_low": 98,
+      "wind_high": 98,
+      "batt_low": 2500,
+      "batt_high": 2500
+    },
+    {
+      "iso": "IND",
+      "pv_low": 65,
+      "pv_high": 91,
+      "wind_low": 12,
+      "wind_high": 18,
+      "batt_low": 1,
+      "batt_high": 2
+    },
+    {
+      "iso": "TUR",
+      "pv_low": 13,
+      "pv_high": 13,
+      "wind_low": null,
+      "wind_high": null,
+      "batt_low": null,
+      "batt_high": null
+    },
+    {
+      "iso": "IDN",
+      "pv_low": 5,
+      "pv_high": 7,
+      "wind_low": null,
+      "wind_high": null,
+      "batt_low": 10,
+      "batt_high": 10
+    },
+    {
+      "iso": "BRA",
+      "pv_low": null,
+      "pv_high": null,
+      "wind_low": 3,
+      "wind_high": 5,
+      "batt_low": null,
+      "batt_high": null
+    },
+    {
+      "iso": "ZAF",
+      "pv_low": 1.1,
+      "pv_high": 1.1,
+      "wind_low": null,
+      "wind_high": null,
+      "batt_low": null,
+      "batt_high": null
+    },
+    {
+      "iso": "NGA",
+      "pv_low": 0.1,
+      "pv_high": 0.3,
+      "wind_low": null,
+      "wind_high": null,
+      "batt_low": null,
+      "batt_high": null
+    },
+    {
+      "iso": "SAU",
+      "pv_low": 0,
+      "pv_high": 0,
+      "wind_low": null,
+      "wind_high": null,
+      "batt_low": null,
+      "batt_high": null
+    },
+    {
+      "iso": "KEN",
+      "pv_low": null,
+      "pv_high": null,
+      "wind_low": null,
+      "wind_high": null,
+      "batt_low": null,
+      "batt_high": null
+    },
+    {
+      "iso": "CHL",
+      "pv_low": 0,
+      "pv_high": 0,
+      "wind_low": null,
+      "wind_high": null,
+      "batt_low": null,
+      "batt_high": null
+    }
+  ],
+  "trade": [
+    {
+      "iso": "CHN",
+      "pv_x": 28.0,
+      "pv_m": 0.13,
+      "wind_x": 1.19,
+      "wind_m": 0.0,
+      "batt_x": 61.1,
+      "batt_m": 2.42
+    },
+    {
+      "iso": "IND",
+      "pv_x": 1.49,
+      "pv_m": 2.88,
+      "wind_x": 0.22,
+      "wind_m": 0.01,
+      "batt_x": 0.09,
+      "batt_m": 2.8
+    },
+    {
+      "iso": "IDN",
+      "pv_x": 0.56,
+      "pv_m": 0.08,
+      "wind_x": null,
+      "wind_m": 0.0,
+      "batt_x": 0.6,
+      "batt_m": 0.42
+    },
+    {
+      "iso": "TUR",
+      "pv_x": 0.24,
+      "pv_m": 0.04,
+      "wind_x": 0.0,
+      "wind_m": 0.61,
+      "batt_x": 0.09,
+      "batt_m": 1.25
+    },
+    {
+      "iso": "BRA",
+      "pv_x": 0.0,
+      "pv_m": 2.88,
+      "wind_x": 0.0,
+      "wind_m": 0.4,
+      "batt_x": 0.01,
+      "batt_m": 0.68
+    },
+    {
+      "iso": "ZAF",
+      "pv_x": 0.04,
+      "pv_m": 0.34,
+      "wind_x": 0.0,
+      "wind_m": 0.49,
+      "batt_x": 0.1,
+      "batt_m": 0.44
+    },
+    {
+      "iso": "SAU",
+      "pv_x": 0.0,
+      "pv_m": 1.67,
+      "wind_x": null,
+      "wind_m": 0.0,
+      "batt_x": 0.0,
+      "batt_m": 0.44
+    },
+    {
+      "iso": "CHL",
+      "pv_x": 0.0,
+      "pv_m": 0.08,
+      "wind_x": null,
+      "wind_m": 0.34,
+      "batt_x": 0.0,
+      "batt_m": 0.08
+    },
+    {
+      "iso": "KEN",
+      "pv_x": 0.0,
+      "pv_m": 0.04,
+      "wind_x": null,
+      "wind_m": 0.0,
+      "batt_x": 0.0,
+      "batt_m": 0.03
+    },
+    {
+      "iso": "NGA",
+      "pv_x": null,
+      "pv_m": 0.09,
+      "wind_x": null,
+      "wind_m": 0.0,
+      "batt_x": 0.0,
+      "batt_m": 0.04
+    }
+  ],
+  "minerals": [
+    {
+      "iso": "CHN",
+      "first": "Copper refining, about 45 per cent of world; cobalt refining, about 75 to 80 per cent; lithium refining, about 65 per cent",
+      "second": "Lithium mining; nickel refining",
+      "third": null
+    },
+    {
+      "iso": "IDN",
+      "first": "Nickel mining; nickel refining, more than 40 per cent of world",
+      "second": "Cobalt mining, about 14 per cent",
+      "third": null
+    },
+    {
+      "iso": "CHL",
+      "first": "Copper mining",
+      "second": "Lithium refining, more than 25 per cent",
+      "third": "Lithium mining; copper refining, about 6.5 per cent"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "Full chain, deep",
+      "countries": [
+        "China"
+      ],
+      "missing": "None",
+      "route": "Keep supply chains open and invest in partners' missing links, as its firms already do. Other countries' plans need to assume Chinese cost levels.",
+      "partners": "All"
+    },
+    {
+      "name": "Full chain, thin",
+      "countries": [
+        "India",
+        "Brazil"
+      ],
+      "missing": "India: Dig. Brazil: Build",
+      "route": "India: secure minerals through long-term offtake and equity partnerships. Brazil: use its installed base, wind industry and minerals to anchor battery and module plants.",
+      "partners": "India with Chile and Indonesia; Brazil with India and Chile"
+    },
+    {
+      "name": "One missing link",
+      "countries": [
+        "Türkiye",
+        "Chile",
+        "Indonesia"
+      ],
+      "missing": "Türkiye: Dig. Chile: Build. Indonesia: Install",
+      "route": "Türkiye: mineral supply partnerships. Chile: move from refining into battery materials and components. Indonesia: deploy solar and wind at home and upgrade the grid.",
+      "partners": "With each other, and with India or Brazil"
+    },
+    {
+      "name": "Install only",
+      "countries": [
+        "South Africa",
+        "Kenya"
+      ],
+      "missing": "Build and Dig",
+      "route": "Integrate what is built: grids and storage. Use local assembly of electric two-wheelers as a first step into manufacturing. South Africa: build on manganese and platinum-group metals.",
+      "partners": "India for two-wheeler supply chains"
+    },
+    {
+      "name": "Not yet",
+      "countries": [
+        "Saudi Arabia",
+        "Nigeria"
+      ],
+      "missing": "All three",
+      "route": "Saudi Arabia: scale deployment and domestic manufacturing with its own capital. Nigeria: start with access, through distributed solar and mini-grids.",
+      "partners": null
+    }
+  ],
+  "source": {
+    "publisher": "FSR Global",
+    "title": "Install, Build, Dig: how ten non-Western countries are making the energy transition, and the links each of them is missing",
+    "series": "Policy Paper 2026/08",
+    "date": "December 2026",
+    "authors": "Jean-Michel Glachant and Swetha Ravi Kumar, with Ramakrishnan Atreya",
+    "url": "https://fsrglobal.org/install-build-dig-the-energy-transition-outside-the-west/"
+  },
+  "counts": {
+    "renewables_outgrew_fossil": 9,
+    "active_on_one_link": 8
+  },
+  "data_years": "2013 to 2025; headline year 2024",
+  "scope_short": "Only China is strong on all three links; the other nine each lack at least one.",
+  "reserves": {
+    "CHL": "Largest copper reserves, about 18 per cent of world; lithium about 25 per cent",
+    "IDN": "Over 40 per cent of known nickel reserves",
+    "BRA": "Second-largest rare earth reserves, after China",
+    "ZAF": "Second-largest manganese reserves, after Australia; Brazil third. World's largest producer of platinum-group metals"
+  },
+  "notes": {
+    "scale": "Grades: Install from solar and wind share of capacity (30 per cent or more strong, 10 to 30 present, below 10 absent); Build from 2024 manufacturing capacity (10 GW or GWh in at least two of modules, wind turbines and cells strong; 2 in one present); Dig from top ranks in copper, nickel, cobalt and lithium (top 3 strong, top 10 present). Grades are indicative and record where activity happens, not who owns it.",
+    "scope": "Ten countries chosen for regional and income spread, not a statistical sample. Hydropower, nuclear, geothermal and bioenergy are excluded. Capacity share flatters small systems: Kenya has about 17 MW per million people against about 800 in Chile and 1,000 in China; India about 100.",
+    "growth": "Absolute change 2013 to 2024: China +8,400 TWh fossil against +4,600 TWh non-hydro renewables; India +3,500 against +500. Renewables added more energy only in Brazil, Chile and South Africa; fossil use fell in Brazil and South Africa. Kenya is outside the count because its fossil series has no 2024 point.",
+    "percap": "Capacity per million people: Kenya 17 MW, India 100, Chile 800, China 1,000.",
+    "africa": "Ember estimates Africa installed 12.0 GW of solar in 2025, against 6.2 GW in IEA figures and 4.6 GW in IRENA figures; about three-quarters of 2023 to 2025 additions were distributed. Nigeria imported 1.7 GW of Chinese panels in the twelve months to June 2025, and Ember expects a further 1.7 GW in 2026.",
+    "ownership": "Chinese firms announced 461 clean-technology manufacturing projects abroad between 2011 and mid-2025, with at least US$227bn pledged and more than 80 per cent of projects announced since 2022. A stricter count puts it at about US$173bn since 2014, of which about US$85bn completed. More than 90 per cent of these firms' manufacturing investment since 2021 stayed in China.",
+    "coc": "The cost of capital runs two to three times higher in emerging economies than in advanced ones. In 2024 the median solar rate in Indonesia was 9.4 per cent, against 5 to 6.5 per cent in advanced economies.",
+    "investment": "India's clean-technology manufacturing investment reached US$11.4bn in 2025, up 17 per cent on 2024. Plants cost 20 to 30 per cent more to build in India than in China.",
+    "vehicles": "Vehicles, reported not graded: China sold about 16.5 million new-energy vehicles in 2025; India registered about 2.3 million electric vehicles, more than half of them two-wheelers, and about 1.3 million electric two-wheelers.",
+    "near": "Near the line: South Africa's 1.1 GW of module capacity would grade present at a 1 GW threshold; it is eleventh in cobalt refining, and Türkiye eleventh in cobalt mining.",
+    "minerals": "The four graded minerals leave out manganese (South Africa, about 38 per cent of world output in 2025), platinum-group metals (South Africa the largest producer) and rare earths (China the largest reserves, Brazil second)."
+  },
+  "headlines": {
+    "CHN": "China alone holds all three links at scale, with 43 per cent solar and wind capacity",
+    "IND": "India is on all three links but strong only on build, with 65 GW of modules",
+    "BRA": "Brazil is strong only on install; solar and wind supply 24 per cent of its electricity",
+    "TUR": "Türkiye installs and builds at 13 GW of modules but holds no top-ten mineral rank",
+    "CHL": "Chile installs and digs; it builds nothing at scale",
+    "IDN": "Indonesia digs nickel and builds cells, but solar and wind are 1.1 per cent of capacity",
+    "ZAF": "South Africa installs 20 per cent, with no factory at scale and no graded mine",
+    "KEN": "Kenya reaches 27 per cent solar and wind with no factory; most clean power is geothermal",
+    "SAU": "Saudi Arabia has capital and sun; only 6.9 per cent solar and wind, and no link",
+    "NGA": "Nigeria's 1.6 per cent reflects access, not choice; it imported 1.7 GW of panels"
+  },
+  "missingText": {
+    "CHN": "No gap: strong on all three links, with the largest manufacturing base, the deepest refining position and the most solar and wind capacity per person in the sample.",
+    "IND": "The gap is Dig depth: seventh in copper refining, with no top-fifteen position in mining any of the four minerals.",
+    "BRA": "The gap is Build depth: 3 to 5 GW of turbine capacity serves the home market while almost all modules are imported.",
+    "TUR": "The gap is Dig: no top-ten mineral position, so the route is mineral supply partnerships with countries that dig.",
+    "CHL": "The gap is Build: leads copper mining and is second in lithium refining but has no plant of 2 GW or more; the route is battery materials and components.",
+    "IDN": "The gap is Install: leads nickel and opened a 10 GWh cell plant in 2024 while solar and wind stayed at 1.1 per cent of capacity; the route is deployment at home.",
+    "ZAF": "The gaps are Build and Dig: 1.1 GW of module assembly sits below the line, and the manganese and platinum-group metals it leads are outside the four graded minerals.",
+    "KEN": "The gaps are Build and Dig: small module plants and no top-ten mineral, and most of its clean power is geothermal, outside the paper's scope.",
+    "SAU": "The gaps are all three: no plant of 1 GW found and no mineral ranking, and at 7 per cent of capacity it is near the Install threshold.",
+    "NGA": "The gaps are all three: 1.6 per cent of capacity reflects an access problem more than a choice, and 1.7 GW of Chinese panels were imported in the twelve months to June 2025."
+  },
+  "profileDef": {
+    "Full chain, deep": "Strong on all three links, first on each",
+    "Full chain, thin": "Present on all three links, strong on only one",
+    "One missing link": "Active on two links; the third link is absent",
+    "Install only": "Deploys solar and wind; no manufacturing scale, no mineral rank",
+    "Not yet": "Absent on all three links; little deployed so far"
+  }
+}
