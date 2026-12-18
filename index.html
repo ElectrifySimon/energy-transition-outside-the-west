@@ -28,6 +28,9 @@
   --accent-soft:rgba(74,59,156,.14); --accent-mid:rgba(74,59,156,.42);
   --absent:#a9a8a2;
   --neutral:#8a8a99;
+  --chip-strong:rgba(74,59,156,.16);
+  --chip-strong-ink:#2c2457;
+  --chip-present:rgba(74,59,156,.07);
   --e1:0 1px 2px rgba(20,18,40,.05);
   --e2:0 1px 2px rgba(20,18,40,.05),0 10px 26px rgba(20,18,40,.06);
   --radius:14px; --r-sm:10px;
@@ -40,6 +43,9 @@
   --accent-soft:rgba(163,148,255,.16); --accent-mid:rgba(163,148,255,.46);
   --absent:#3a3850;
   --neutral:#6d6b85;
+  --chip-strong:rgba(163,148,255,.26);
+  --chip-strong-ink:#e9e5ff;
+  --chip-present:rgba(163,148,255,.12);
   --e1:inset 0 1px 0 rgba(255,255,255,.05);
   --e2:inset 0 1px 0 rgba(255,255,255,.05),0 14px 34px rgba(0,0,0,.45);
 }
@@ -104,9 +110,17 @@ tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
 tbody tr:last-child td{border-bottom:none}
 tfoot td{border-bottom:none;border-top:1px solid var(--line);font-weight:600}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.cname{font-weight:500}
+.cname{font-weight:500;white-space:nowrap}
+.flag{width:18px;height:18px;border-radius:50%;margin-right:8px;vertical-align:-4px;object-fit:cover}
 .gtext{color:var(--muted);font-size:12.5px}
-.grade{font-size:13px}
+.chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12.5px;line-height:1.5}
+.chip.strong{background:var(--chip-strong);color:var(--chip-strong-ink);font-weight:600}
+.chip.present{background:var(--chip-present);color:var(--ink)}
+.chip.absent{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.kpi{position:relative}
+.kic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-fill);margin-bottom:8px}
+.kic svg{width:16px;height:16px}
+.kn{font-size:11.5px;color:var(--muted);margin-top:3px}
 .grade.g-strong{font-weight:600;color:var(--ink)}
 .grade.g-present{color:var(--ink)}
 .grade.g-absent{color:var(--muted)}
@@ -153,7 +167,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   .note,.tblnote{font-size:12.5px}
   .hero{padding-left:0;padding-right:0}
   .hero>.sechead,.hero>.note{padding:0 14px}
-  #matrix th,#matrix td{padding:0 6px;font-size:12.5px}
+  #matrix th,#matrix td{padding:0 4px;font-size:12.5px}
+  .chip{padding:2px 7px;font-size:11.5px}
   #matrix th:nth-child(5),#matrix td:nth-child(5){display:none}
   .gtext{white-space:nowrap}
   .kpis .kpi:last-child{grid-column:1/-1}
@@ -331,7 +346,8 @@ function css(v){ return getComputedStyle(document.documentElement).getPropertyVa
 function fmt(v, d){ if(v===null||v===undefined) return "—"; return Number(v).toLocaleString("en-GB",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
 function el(tag, attrs, html){ var e=document.createElement(tag); if(attrs) Object.keys(attrs).forEach(function(k){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k, attrs[k]); }); if(html!==undefined) e.innerHTML=html; return e; }
 function gradeCell(g){
-  return '<span class="grade g-'+(g === "Strong" ? "strong" : g === "Present" ? "present" : "absent")+'">'+g+'</span>';
+  var k = g === "Strong" ? "strong" : g === "Present" ? "present" : "absent";
+  return '<span class="chip '+k+'">'+g+'</span>';
 }
 
 /* ---------- header ---------- */
@@ -344,6 +360,13 @@ window.addEventListener("resize", setScope);
 /* ---------- kpis ---------- */
 var faster = D.counts.renewables_outgrew_fossil;
 var active = D.counts.active_on_one_link;
+var ICON = {
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 14.3c2 .6 3.5 2.5 3.5 5"/>',
+  coins: '<ellipse cx="12" cy="6.5" rx="7.5" ry="3"/><path d="M4.5 6.5v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/><path d="M4.5 11.5v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/>',
+  trend: '<path d="M3 17l6-6 4 4 7-7"/><path d="M15 8h5v5"/>',
+  link: '<path d="M9.5 14.5l5-5"/><path d="M7.5 12.5l-2 2a3.5 3.5 0 0 0 5 5l2-2"/><path d="M16.5 11.5l2-2a3.5 3.5 0 0 0-5-5l-2 2"/>'
+};
 var kpis = [
   ["Countries", D.totals.countries, "", "In the sample"],
   ["Population", (D.totals.population_m/1000).toFixed(2), "bn", "About half the world"],
@@ -354,11 +377,18 @@ var kpis = [
 var kp = document.getElementById("kpis");
 kpis.forEach(function(k){
   var card = el("div",{class:"kpi"});
-  card.innerHTML = '<div><span class="n">'+k[1]+'</span>'+(k[2]?'<span class="u">'+k[2]+'</span>':'')+
-    '</div><div class="l">'+k[0]+'</div>';
+  var ic = Object.keys(ICON)[kpis.indexOf(k)];
+  card.innerHTML = '<span class="kic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICON[ic]+'</svg></span>'+
+    '<div><span class="n">'+k[1]+'</span>'+(k[2]?'<span class="u">'+k[2]+'</span>':'')+'</div>'+
+    '<div class="l">'+k[0]+'</div>'+(k[3]?'<div class="kn">'+k[3]+'</div>':'');
   kp.appendChild(card);
 });
 
+var FLAG2 = {CHN:"cn",BRA:"br",IND:"in",CHL:"cl",TUR:"tr",IDN:"id",KEN:"ke",ZAF:"za",SAU:"sa",NGA:"ng"};
+function flagIso(c){ return FLAG2[c.iso] || (c.iso || "").slice(0,2).toLowerCase(); }
+function countryCell(c){
+  return '<td class="cname"><img class="flag" src="vendor/flags/'+flagIso(c)+'.svg" alt="" width="18" height="18" loading="lazy">'+c.name+'</td>';
+}
 /* ---------- profile matrix ---------- */
 var rows = D.countries.slice().sort(function(a,b){
   var pa = profileOrder.indexOf(a.profile), pb = profileOrder.indexOf(b.profile);
@@ -367,7 +397,7 @@ var rows = D.countries.slice().sort(function(a,b){
 var mtb = document.querySelector("#matrix tbody");
 rows.forEach(function(c){
   var tr = el("tr");
-  tr.innerHTML = '<td class="cname">'+c.name+'</td>'+
+  tr.innerHTML = countryCell(c)+
     '<td>'+gradeCell(c.install)+'</td><td>'+gradeCell(c.build)+'</td><td>'+gradeCell(c.dig)+'</td>'+
     '<td class="gtext">'+c.profile+'</td>';
   mtb.appendChild(tr);
@@ -388,7 +418,7 @@ function rng(low, high, d){
 }
 fillTable("#t-install", rows.map(function(c){
   var gen = c.sw_gen < 1 ? "&lt;1" : fmt(c.sw_gen, c.sw_gen < 10 ? 1 : 0);
-  return '<td class="cname">'+c.name+'</td><td class="num">'+fmt(c.sw_cap,1)+(c.cap_note?' &dagger;':'')+'</td><td class="num">'+gen+'</td><td>'+gradeCell(c.install)+'</td>';
+  return countryCell(c)+'<td class="num">'+fmt(c.sw_cap,1)+(c.cap_note?' &dagger;':'')+'</td><td class="num">'+gen+'</td><td>'+gradeCell(c.install)+'</td>';
 }), "Share of installed power capacity and share of electricity generated, 2024. † Likely understated. Kenya generation share is for 2023.");
 
 fillTable("#t-build",
@@ -397,25 +427,25 @@ fillTable("#t-build",
     return ((mb&&mb.pv_high)||0) - ((ma&&ma.pv_high)||0);
   }).map(function(c){
     var m = mfg[c.iso] || {};
-    return '<td class="cname">'+c.name+'</td><td class="num">'+rng(m.pv_low,m.pv_high,1)+'</td><td class="num">'+
+    return countryCell(c)+'<td class="num">'+rng(m.pv_low,m.pv_high,1)+'</td><td class="num">'+
       rng(m.wind_low,m.wind_high,0)+'</td><td class="num">'+rng(m.batt_low,m.batt_high,0)+'</td><td>'+gradeCell(c.build)+'</td>';
   }), "Estimated nameplate capacity, authors' estimates. A dash means no plant of 2 GW or more was identified, or none was found; Türkiye battery cell capacity was not verified.");
 
 fillTable("#t-dig", D.minerals.map(function(m){
   var c = byIso[m.iso];
-  return '<td class="cname">'+c.name+'</td><td>'+m.first+'</td><td>'+(m.second||"—")+'</td><td>'+(m.third||"—")+'</td>';
+  return countryCell(c)+'<td>'+m.first+'</td><td>'+(m.second||"—")+'</td><td>'+(m.third||"—")+'</td>';
 }), "World ranks in mining and refining, 2024 to 2025. India is seventh in copper refining; Brazil sixth in lithium mining; Türkiye eleventh in cobalt mining; South Africa eleventh in cobalt refining.");
 
 fillTable("#t-trade", D.countries.map(function(c){
   var t = trd[c.iso] || {};
   function v(x){ return (x===null||x===undefined) ? "—" : (x < 0.01 ? "&lt;0.01" : fmt(x,2)); }
-  return '<td class="cname">'+c.name+'</td><td class="num">'+v(t.pv_x)+'</td><td class="num">'+v(t.pv_m)+'</td><td class="num">'+
+  return countryCell(c)+'<td class="num">'+v(t.pv_x)+'</td><td class="num">'+v(t.pv_m)+'</td><td class="num">'+
     v(t.wind_x)+'</td><td class="num">'+v(t.wind_m)+'</td><td class="num">'+v(t.batt_x)+'</td><td class="num">'+v(t.batt_m)+'</td>';
 }), "Exports and imports, US$ bn, 2024, HS 854143, 850231 and 850760. Household batteries are included in the battery line.");
 
 function annexRows(){
   return D.countries.map(function(c){
-    return { html:'<td class="cname">'+c.name+'</td>'+'<td class="num" data-v="'+c.pop_m+'">'+fmt(c.pop_m)+'</td>'+
+    return { html:countryCell(c)+'<td class="num" data-v="'+c.pop_m+'">'+fmt(c.pop_m)+'</td>'+
       '<td class="num" data-v="'+c.gdp_bn+'">'+fmt(c.gdp_bn)+'</td>'+
       '<td class="num" data-v="'+c.sw_cap+'">'+fmt(c.sw_cap,1)+'</td>'+
       '<td class="num" data-v="'+(c.sw_gen||0)+'">'+(c.sw_gen<1?'&lt;1':fmt(c.sw_gen,0))+'</td>'+
